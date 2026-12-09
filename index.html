@@ -802,6 +802,18 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand .back { width: 36px; height: 36px; font-size: 24px; }
 .top[hidden] { display: none; }
+.dcards { margin: 0 -18px -12px; padding: 4px 18px 22px; scroll-padding-left: 18px; gap: 12px; }
+.dbk { flex: 0 0 calc(100% - 20px); max-width: 440px; aspect-ratio: 1.586 / 1; min-height: 0; padding: 14px 18px; gap: 4px; justify-content: space-between; border-radius: 22px; box-shadow: 0 10px 24px rgba(8,20,45,.28); }
+.dbk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(120deg, rgba(255,255,255,.16), rgba(255,255,255,0) 38%); pointer-events: none; }
+.dbk .bigbal { font-size: 27px; }
+.dbk-flow { font-size: 11.5px; } .dbk-flow b { font-size: 14px; }
+.dbk-top .cat { width: 34px; height: 34px; } .dbk-top b { font-size: 16px; }
+.dbk { flex-basis: calc(100% - 6px); }
+@media (max-width: 380px) { .dbk { padding: 11px 14px; } .dbk-top small { display: none; } .dbk .bigbal { font-size: 23px; } .dbk-flow { font-size: 10.5px; gap: 6px; } .dbk-flow b { font-size: 12.5px; } .dbk .lb { font-size: 12px; } }
+:root .primary.alt, :root:not([data-theme="light"]) .primary.alt { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+:root .primary.alt:hover, :root:not([data-theme="light"]) .primary.alt:hover { background: var(--neg-bg); color: var(--neg); border-color: transparent; }
+input[type="date"] { min-width: 0; font-size: 15px; padding-left: 12px; padding-right: 6px; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 :root[data-glass] .subnav button[aria-pressed="true"], :root .subnav button[aria-pressed="true"] { background: var(--navy, var(--accent)); color: #fff; border-color: transparent; }
 :root[data-theme="dark"] .subnav button[aria-pressed="true"], :root[data-glass][data-theme="dark"] .subnav button[aria-pressed="true"] { background: var(--acc-d, var(--accent)); color: #06121F; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .subnav button[aria-pressed="true"] { background: var(--acc-d, var(--accent)); color: #06121F; } }
