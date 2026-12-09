@@ -802,6 +802,12 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand .back { width: 36px; height: 36px; font-size: 24px; }
 .top[hidden] { display: none; }
+:root[data-glass] .subnav button[aria-pressed="true"], :root .subnav button[aria-pressed="true"] { background: var(--navy, var(--accent)); color: #fff; border-color: transparent; }
+:root[data-theme="dark"] .subnav button[aria-pressed="true"], :root[data-glass][data-theme="dark"] .subnav button[aria-pressed="true"] { background: var(--acc-d, var(--accent)); color: #06121F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .subnav button[aria-pressed="true"] { background: var(--acc-d, var(--accent)); color: #06121F; } }
+.subnav { gap: 6px; } .subnav button { padding: 9px 13px; font-size: 13.5px; white-space: nowrap; }
+.nh-mo { flex-wrap: wrap; } .nhero .chip { padding: 8px 12px; font-size: 12.5px; }
+.mpill > span { padding: 0 4px; white-space: nowrap; }
 /* wide screens: bottom nav becomes a side rail */
 @media (min-width: 900px) {
   .wrap { max-width: 880px; margin-left: max(96px, calc(50% - 440px + 48px)); }
@@ -4195,7 +4201,7 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
     'Financial analysis': 'Analisis kewangan', 'Monthly summary': 'Ringkasan bulanan', 'Budget analysis': 'Analisis bajet', 'Budget categories': 'Kategori bajet', 'Recurring and bills': 'Berulang dan bil', 'Recurring': 'Berulang', 'Budgets': 'Bajet', 'Budget': 'Bajet',
     'Overview': 'Gambaran', 'Summary': 'Ringkasan', 'This month': 'Bulan ini', '3 months': '3 bulan', 'This year': 'Tahun ini', '6 months': '6 bulan', 'Categories': 'Kategori', 'Trend': 'Trend', 'Week': 'Minggu', 'Month': 'Bulan', 'Quarter': 'Suku', 'Year': 'Tahun',
     'Spending by category': 'Perbelanjaan mengikut kategori', 'Financial trend': 'Trend kewangan', 'Income': 'Pendapatan', 'Expenses': 'Perbelanjaan', 'Expense': 'Perbelanjaan', 'Net': 'Bersih', 'Savings': 'Simpanan', 'Saving': 'Simpanan', 'Closing balance': 'Baki akhir', 'Budget used': 'Bajet digunakan', 'Compared to last month': 'Berbanding bulan lalu', 'Insights': 'Pandangan', 'By category': 'Ikut kategori', 'This month vs last month': 'Bulan ini vs bulan lalu',
-    'Total balance': 'Jumlah baki', 'Balance so far': 'Baki setakat ini', 'This month summary': 'Ringkasan bulan ini', 'Monthly spending': 'Perbelanjaan bulanan', 'My accounts': 'Akaun saya', 'Manage': 'Urus', 'Top categories': 'Kategori teratas', 'See all': 'Lihat semua', 'See all →': 'Lihat semua →', 'View →': 'Lihat →', 'Still to pay this month': 'Belum dibayar bulan ini', 'Recent transactions': 'Transaksi terkini', 'My budgets': 'Bajet saya', 'Paid': 'Dibayar',
+    'Total balance': 'Jumlah baki', 'Balance so far': 'Baki setakat ini', 'This month summary': 'Ringkasan', 'Monthly spending': 'Perbelanjaan bulanan', 'My accounts': 'Akaun saya', 'Manage': 'Urus', 'Top categories': 'Kategori teratas', 'See all': 'Lihat semua', 'See all →': 'Lihat semua →', 'View →': 'Lihat →', 'Still to pay this month': 'Belum dibayar bulan ini', 'Recent transactions': 'Transaksi terkini', 'My budgets': 'Bajet saya', 'Paid': 'Dibayar',
     'Your finances are in good shape': 'Kewangan anda dalam keadaan baik', 'Keep an eye on your spending': 'Pantau perbelanjaan anda', 'Spending is higher than income this month': 'Perbelanjaan melebihi pendapatan bulan ini', 'Add your first transaction to begin': 'Tambah transaksi pertama untuk bermula',
     'No budget set yet': 'Belum ada bajet', 'Set budgets': 'Tetapkan bajet', 'Set budgets →': 'Tetapkan bajet →', 'Set up accounts →': 'Sediakan akaun →', 'Open monthly plan →': 'Buka pelan bulanan →', 'Nothing yet. Tap the + button to add your first entry.': 'Belum ada. Tekan butang + untuk tambah entri pertama.',
     'Tell Kira+ how much money you have in each account.': 'Beritahu Kira+ berapa wang dalam setiap akaun.', 'Give each category a monthly limit to see how you are doing.': 'Letakkan had bulanan setiap kategori untuk lihat prestasi anda.', 'Add rent, bills and other fixed expenses in the monthly plan, then tick them off here each month.': 'Tambah sewa, bil dan perbelanjaan tetap dalam pelan bulanan, kemudian tanda di sini setiap bulan.',
