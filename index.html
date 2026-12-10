@@ -802,6 +802,10 @@ body { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand .back { width: 36px; height: 36px; font-size: 24px; }
 .top[hidden] { display: none; }
+.cards { margin: 0 -18px; padding: 2px 18px 8px; scroll-padding-left: 18px; }
+.aslide { flex: 0 0 calc(100% + 12px); max-width: 480px; scroll-snap-align: start; }
+.cards.v { margin: 0; padding: 2px 0 8px; } .cards.v .aslide { max-width: none; }
+.acard { min-height: 170px; padding: 18px; border-radius: 22px; }
 .dcards { margin: 0 -18px -12px; padding: 4px 18px 22px; scroll-padding-left: 18px; gap: 12px; }
 .dbk { flex: 0 0 calc(100% - 20px); max-width: 440px; aspect-ratio: 1.586 / 1; min-height: 0; padding: 14px 18px; gap: 4px; justify-content: space-between; border-radius: 22px; box-shadow: 0 10px 24px rgba(8,20,45,.28); }
 .dbk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(120deg, rgba(255,255,255,.16), rgba(255,255,255,0) 38%); pointer-events: none; }
@@ -4273,6 +4277,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   };
   var MON = { Jan: 'Jan', Feb: 'Feb', Mar: 'Mac', Apr: 'Apr', May: 'Mei', Jun: 'Jun', Jul: 'Jul', Aug: 'Ogo', Sept: 'Sep', Sep: 'Sep', Oct: 'Okt', Nov: 'Nov', Dec: 'Dis', January: 'Januari', February: 'Februari', March: 'Mac', April: 'April', June: 'Jun', July: 'Julai', August: 'Ogos', September: 'September', October: 'Oktober', November: 'November', December: 'Disember', Mon: 'Isn', Tue: 'Sel', Wed: 'Rab', Thu: 'Kha', Fri: 'Jum', Sat: 'Sab', Sun: 'Ahd' };
   var PAT = [
+    [/^Across (\d+) accounts?$/, 'Merentas $1 akaun'], [/^None due$/, 'Tiada bil'], [/^Counting from Today$/, 'Dikira dari hari ini'], [/^Balances saved\. (?:Kira\+?|Dooit\+) now tracks them from today\.$/, 'Baki disimpan. Kira+ menjejak dari hari ini.'], [/^(\d+) due$/, '$1 perlu dibayar'], [/^Next: (.*)$/, 'Seterusnya: $1'], [/^Fix balance$/, 'Betulkan baki'], [/^No warning$/, 'Tiada amaran'],
     [/^(\d+) of (\d+) completed$/, '$1 daripada $2 selesai'], [/^(\d+) left$/, '$1 berbaki'], [/^All done$/, 'Semua selesai'], [/^(\d+)\/(\d+) paid$/, '$1/$2 dibayar'], [/^(\d+) of (\d+) paid$/, '$1 daripada $2 dibayar'],
     [/^(\d+)% of (RM [\d,.]+) budget$/, '$1% daripada bajet $2'], [/^(\d+)% of spending$/, '$1% daripada belanja'], [/^(RM [\d,.]+) of (RM [\d,.]+)$/, '$1 daripada $2'], [/^(RM [\d,.]+) left$/, '$1 berbaki'], [/^(RM [\d,.]+) paid$/, '$1 dibayar'],
     [/^Due (\d+)(?:st|nd|rd|th)$/, 'Tarikh bayar $1 haribulan'], [/^(.*) · (\d+\w+)$/, '$1 · $2'], [/^Budget: (.*)$/, 'Bajet: $1'], [/^last month (.*)$/, 'bulan lalu $1'], [/^vs last month: (.*)$/, 'berbanding bulan lalu: $1'], [/^vs last mo: (.*)$/, 'berbanding bulan lalu: $1'],
