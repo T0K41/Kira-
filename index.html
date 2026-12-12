@@ -835,6 +835,19 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   body { padding-bottom: 30px; }
 }
 @media (max-width: 420px) { .donutrow { grid-template-columns: 1fr; justify-items: center; } .donutrow .leg { width: 100%; } }
+/* Ask Kira+ */
+.sheet.ask { display: flex; flex-direction: column; max-height: min(86vh, 640px); padding: 14px 16px 16px; }
+.ask-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; } .ask-head b { font: 700 18px var(--font-display); } .ask-head span { display: flex; align-items: center; gap: 8px; }
+.ask-log { flex: 1; min-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px 2px 8px; }
+.ask-hi { margin: 0; color: var(--muted); font-size: 14px; }
+.ask-sug { display: flex; flex-wrap: wrap; gap: 8px; } .ask-sug button { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 8px 12px; font-size: 13px; cursor: pointer; text-align: left; }
+.ask-m { max-width: 88%; padding: 10px 13px; border-radius: 16px; font-size: 14.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.ask-m.user { align-self: flex-end; background: var(--navy, var(--accent)); color: #fff; border-bottom-right-radius: 5px; }
+.ask-m.assistant { align-self: flex-start; background: var(--accent-bg); color: var(--fg); border-bottom-left-radius: 5px; }
+.ask-m.dots { display: flex; gap: 4px; } .ask-m.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: askb 1s infinite ease-in-out; } .ask-m.dots i:nth-child(2) { animation-delay: .15s; } .ask-m.dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes askb { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.ask-pass { margin: 4px 0; } .ask-pass input, .ask-form input { width: 100%; }
+.ask-form { display: flex; gap: 8px; margin-top: 6px; } .ask-form input { flex: 1; } .ask-form .primary { width: 48px; padding: 0; flex: none; }
 /* one card at a time */
 .dcards { gap: 22px; scroll-padding-left: 18px; }
 .dbk { flex: 0 0 100%; max-width: none; scroll-snap-align: start; }
@@ -1305,6 +1318,14 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     <button type="button" class="bt" data-tab="me"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>Profile</button>
   </div>
 </nav>
+<div class="sheet-back" id="askBack" hidden>
+  <div class="sheet ask" role="dialog" aria-modal="true" aria-label="Ask Kira+">
+    <div class="ask-head"><b>Ask Kira+</b><span><button type="button" class="ghost" id="askClear">Clear</button><button type="button" class="back" id="askClose" aria-label="Close">&#10005;</button></span></div>
+    <div class="ask-log" id="askLog" aria-live="polite"></div>
+    <div class="ask-pass" id="askPassRow" hidden><input id="askPass" type="password" autocomplete="off" placeholder="Access code (set in Vercel)"></div>
+    <form class="ask-form" id="askForm"><input id="askQ" maxlength="400" autocomplete="off" placeholder="Type your question"><button type="submit" class="primary" aria-label="Send">&#10148;</button></form>
+  </div>
+</div>
 <input type="file" id="pfFile" accept="image/*" hidden>
 <div class="qa-back" id="dqBack" hidden>
   <form class="panel qa" id="dqForm" novalidate role="dialog" aria-modal="true" aria-labelledby="dqTitle">
@@ -2844,7 +2865,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     var soon = m === thisMonth ? left.filter(function (r) { return r.day - now.getDate() <= 3; }).length : 0;
     var rate = mt.inc > 0 ? (mt.inc - mt.exp) / mt.inc : null;
     var status = mt.inc === 0 && mt.exp === 0 ? 'Add your first transaction to begin' : mt.exp > mt.inc ? 'Spending is higher than income this month' : rate !== null && rate >= 0.2 ? 'Your finances are in good shape' : 'Keep an eye on your spending';
-    var h = '<section class="nhero"><div class="nh-top"><span class="logo">' + LOGO + '<b>Kira+</b></span><span class="nh-r"><button type="button" class="nh-ic" data-d="bell" aria-label="Notifications">' + BELL + (soon ? '<i class="badge">' + soon + '</i>' : '') + '</button>' + hdrAvatar() + '</span></div>' +
+    var h = '<section class="nhero"><div class="nh-top"><span class="logo">' + LOGO + '<b>Kira+</b></span><span class="nh-r"><button type="button" class="nh-ic" data-d="ask" aria-label="Ask Kira+"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button><button type="button" class="nh-ic" data-d="bell" aria-label="Notifications">' + BELL + (soon ? '<i class="badge">' + soon + '</i>' : '') + '</button>' + hdrAvatar() + '</span></div>' +
       '<div class="nh-mo"><span class="mpill"><button type="button" data-dm="-1" aria-label="Previous month">&#8249;</button><span>' + esc(monthLabel(m)) + '</span><button type="button" data-dm="1" aria-label="Next month"' + (m >= thisMonth ? ' disabled' : '') + '>&#8250;</button></span><button type="button" class="chip" data-d="sum">This month summary</button></div>' +
       '<div class="nh-card"><div class="nh-l"><span>' + (tb.accounts ? 'Total balance' : 'Balance so far') + '</span><button type="button" class="nh-eye" data-d="hide" aria-pressed="' + !!ui.hide + '" aria-label="' + (ui.hide ? 'Show amounts' : 'Hide amounts') + '">' + (ui.hide ? EYEOFF : EYE) + '</button></div>' +
       '<div class="nh-big num">' + esc(bal(tb.v)) + '</div><p class="nh-st">' + status + '</p></div>' +
@@ -2935,6 +2956,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     if (!b) return;
     var w = b.getAttribute('data-d');
     if (w === 'hide') { ui.hide = !ui.hide; try { localStorage.setItem('kira.hide', ui.hide ? '1' : '0'); } catch (x) {} renderAll(); }
+    else if (w === 'ask') openAsk();
     else if (w === 'me') go('me');
     else if (w === 'bell') { var el = $('d_left'); if (el) { ui.dClosed.left = false; renderDash(); try { $('d_left').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} } }
     else if (w === 'sum') go('an', 'sum');
@@ -4214,6 +4236,77 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   $('cDate').value = today;
   $('cDate').max = today;
 
+  // ---------- Ask Kira+ (AI helper) ----------
+  var ask = { open: false, busy: false, msgs: [] };
+  function rm(v) { return +(v / 100).toFixed(2); }
+  function buildAskCtx() {
+    var m = ui.month, pm = shiftMonth(m, -1), mt = monthTotals(S, m), pt = monthTotals(S, pm), bs = budStats(S, m), tb = totalBalance();
+    var cats = function (by) { var o = {}; Object.keys(by).forEach(function (c) { o[c] = rm(by[c]); }); return o; };
+    var paid = {}; S.paid.forEach(function (e) { if (e.m === m) paid[e.rid] = true; });
+    var fixed = Array.from(S.rec.values()).filter(function (r) { return r.type === 'expense'; }).map(function (r) { return { nama: r.note || r.cat, kategori: r.cat, jumlah: rm(r.amt), hariBayar: r.day, sudahBayarBulanIni: !!paid[r.id] }; });
+    var accts = tb.set.map(function (a) { return { nama: a.name, jenis: a.kind, baki: rm(tb.cb.by[a.id].bal) }; });
+    var recent = Array.from(S.tx.values()).sort(function (x, y) { return x.date < y.date ? 1 : x.date > y.date ? -1 : 0; }).slice(0, 40).map(function (t) { return { tarikh: t.date, jenis: t.type === 'income' ? 'pendapatan' : 'belanja', kategori: t.cat, nota: t.note || '', jumlah: rm(t.amt) }; });
+    var goals = Array.from(S.goals.values()).map(function (g) { return { nama: g.name, sasaran: rm(g.target || 0), disimpan: rm(g.saved || 0) }; });
+    return JSON.stringify({
+      tarikhHariIni: (typeof today === 'function' ? today() : today), bulanDipilih: m,
+      bulanIni: { pendapatan: rm(mt.inc), belanja: rm(mt.exp), belanjaIkutKategori: cats(mt.byCat) },
+      bulanLepas: { pendapatan: rm(pt.inc), belanja: rm(pt.exp), belanjaIkutKategori: cats(pt.byCat) },
+      bajetBulanIni: { jumlahHad: rm(bs.limit), jumlahGuna: rm(bs.used), ikutKategori: bs.rows.map(function (r) { return { kategori: r.cat, had: rm(r.limit), guna: rm(r.sp), peratus: r.pct }; }) },
+      jumlahBaki: rm(tb.v), akaun: accts, perbelanjaanTetap: fixed, matlamat: goals, transaksiTerkini: recent
+    });
+  }
+  function askHtml(t) {
+    return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  }
+  function renderAsk() {
+    var box = $('askLog');
+    if (!box) return;
+    if (!ask.msgs.length) {
+      box.innerHTML = '<p class="ask-hi">Ask me about your money. I only read your data and cannot change anything.</p><div class="ask-sug">' +
+        ['How much did I spend this month?', 'Which category is the biggest?', 'Am I within my budget?', 'How much is left after bills?'].map(function (q) { return '<button type="button" data-aq="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div>';
+    } else {
+      box.innerHTML = ask.msgs.map(function (m) { return '<div class="ask-m ' + m.role + '">' + askHtml(m.content) + '</div>'; }).join('') + (ask.busy ? '<div class="ask-m assistant dots"><i></i><i></i><i></i></div>' : '');
+    }
+    box.scrollTop = box.scrollHeight;
+  }
+  function openAsk() {
+    $('askBack').hidden = false; document.body.style.overflow = 'hidden';
+    var pc = ''; try { pc = localStorage.getItem('kira.askpass') || ''; } catch (e) {}
+    $('askPassRow').hidden = !!pc;
+    renderAsk();
+    setTimeout(function () { try { (pc ? $('askQ') : $('askPass')).focus(); } catch (e) {} }, 80);
+  }
+  function closeAsk() { $('askBack').hidden = true; document.body.style.overflow = ''; }
+  function sendAsk(q) {
+    q = (q || '').trim();
+    if (!q || ask.busy) return;
+    var pc = ''; try { pc = localStorage.getItem('kira.askpass') || ''; } catch (e) {}
+    if (!pc) { var v = $('askPass').value.trim(); if (!v) { toast('Enter the access code first.'); $('askPass').focus(); return; } pc = v; }
+    var hist = ask.msgs.slice(-6);
+    ask.msgs.push({ role: 'user', content: q }); ask.busy = true; $('askQ').value = ''; renderAsk();
+    var fail = function (msg) { ask.busy = false; ask.msgs.push({ role: 'assistant', content: msg }); renderAsk(); };
+    var ctxStr; try { ctxStr = buildAskCtx(); } catch (e) { return fail('Sorry, I could not read your data. Reload the app and try again.'); }
+    fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json', 'x-kira-pass': pc }, body: JSON.stringify({ q: q, ctx: ctxStr, history: hist }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (o) {
+        if (o.s === 401) { try { localStorage.removeItem('kira.askpass'); } catch (e) {} $('askPassRow').hidden = false; ask.msgs.pop(); ask.busy = false; renderAsk(); toast('Wrong access code. Try again.'); return; }
+        if (o.s === 200 && o.j.a) {
+          try { localStorage.setItem('kira.askpass', pc); } catch (e) {}
+          $('askPassRow').hidden = true; ask.busy = false; ask.msgs.push({ role: 'assistant', content: o.j.a }); renderAsk(); return;
+        }
+        if (o.j.error === 'not_configured') return fail('The AI is not set up yet. Add ANTHROPIC_API_KEY and ASK_PASSCODE in Vercel, then redeploy.');
+        if (o.j.error === 'rate_limited') return fail('Too many questions this hour. Try again later.');
+        fail('Sorry, I could not answer right now. Try again in a moment.');
+      })
+      .catch(function () { fail('I cannot reach the AI. Check your connection, or that the api/ask.js file is uploaded.'); });
+  }
+  $('askBack').addEventListener('click', function (e) {
+    if (e.target === $('askBack') || e.target.closest('#askClose')) { closeAsk(); return; }
+    var s = e.target.closest('[data-aq]'); if (s) sendAsk(s.getAttribute('data-aq'));
+    if (e.target.closest('#askClear')) { ask.msgs = []; renderAsk(); }
+  });
+  $('askForm').addEventListener('submit', function (e) { e.preventDefault(); sendAsk($('askQ').value); });
+
   // ---------- Language (Bahasa Melayu / English) ----------
   var MS = {
     '+ Add Expense': '+ Tambah Perbelanjaan', '+ Category': '+ Kategori', 'Add': 'Tambah', 'Add account': 'Tambah akaun', 'Add expense': 'Tambah perbelanjaan', 'Add fixed': 'Tambah tetap', 'Add fixed expense': 'Tambah perbelanjaan tetap', 'Add transaction': 'Tambah transaksi', 'Add your own category': 'Tambah kategori sendiri',
@@ -4269,7 +4362,12 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     'Example numbers. Enter your own balances below. Across 3 accounts': 'Angka contoh. Masukkan baki anda di bawah. Merentas 3 akaun',
     'How is this worked out?': 'Bagaimana ini dikira?', 'Logo or photo from your phone': 'Logo atau gambar dari telefon', 'Upload an image': 'Muat naik gambar', 'Use the category icon': 'Guna ikon kategori', 'Remove the image': 'Buang gambar', 'Icon': 'Ikon',
     'If you open a shared link without edit access, your data is saved only in this browser.': 'Jika anda buka pautan kongsi tanpa akses edit, data disimpan dalam pelayar ini sahaja.',
-    'Today': 'Hari ini', 'Yesterday': 'Semalam',
+    'Today': 'Hari ini', 'Ask Kira+': 'Tanya Kira+', 'Clear': 'Kosongkan', 'Type your question': 'Taip soalan anda', 'Access code (set in Vercel)': 'Kod akses (ditetapkan di Vercel)', 'Enter the access code first.': 'Masukkan kod akses dahulu.', 'Wrong access code. Try again.': 'Kod akses salah. Cuba lagi.',
+    'Ask me about your money. I only read your data and cannot change anything.': 'Tanya saya tentang wang anda. Saya hanya membaca data anda dan tidak boleh mengubah apa-apa.',
+    'How much did I spend this month?': 'Berapa saya belanja bulan ni?', 'Which category is the biggest?': 'Kategori mana paling besar?', 'Am I within my budget?': 'Adakah saya dalam bajet?', 'How much is left after bills?': 'Berapa baki selepas bil?',
+    'The AI is not set up yet. Add ANTHROPIC_API_KEY and ASK_PASSCODE in Vercel, then redeploy.': 'AI belum disediakan. Tambah ANTHROPIC_API_KEY dan ASK_PASSCODE di Vercel, kemudian deploy semula.',
+    'Too many questions this hour. Try again later.': 'Terlalu banyak soalan sejam ini. Cuba lagi nanti.', 'Sorry, I could not answer right now. Try again in a moment.': 'Maaf, saya tak dapat jawab sekarang. Cuba sekejap lagi.',
+    'I cannot reach the AI. Check your connection, or that the api/ask.js file is uploaded.': 'Tak dapat hubungi AI. Semak sambungan, atau pastikan fail api/ask.js dah diupload.', 'Yesterday': 'Semalam',
     'Balance, all time': 'Baki, sepanjang masa', 'Deduct from balance': 'Tolak dari baki', 'How much do you have now?': 'Berapa wang anda sekarang?', 'Quick add': 'Tambah pantas', 'Take from': 'Ambil dari', 'Swipe': 'Leret', 'Repeats every month': 'Berulang setiap bulan', 'None': 'Tiada', 'Name': 'Nama', 'Hide': 'Sorok', '↑ Income': '↑ Pendapatan', '↓ Spent': '↓ Belanja', 'Flexible budget allocated': 'Bajet fleksibel diperuntukkan', 'Flexible budget remaining': 'Bajet fleksibel berbaki', 'Flexible budget spent': 'Bajet fleksibel dibelanja', 'Monthly salary': 'Gaji bulanan', 'How to use Kira+': 'Cara guna Kira+', 'Trend ': 'Trend',
     'Each day shows what you spent. The top boxes show spent today, daily average and highest day.': 'Setiap hari menunjukkan perbelanjaan anda. Kotak di atas tunjuk belanja hari ini, purata harian dan hari tertinggi.',
     'Enter the amount you really have. Kira+ adjusts this account so it matches, like checking against your bank statement.': 'Masukkan jumlah sebenar yang anda ada. Kira+ laraskan akaun ini supaya sama, seperti semak penyata bank.',
