@@ -1010,6 +1010,45 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .pfi { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: color-mix(in srgb, var(--fg) 8%, transparent); border: 1px solid var(--line); color: var(--accent); }
 :root[data-bg="laut"] .pf-row, :root[data-bg="sawah"] .pf-row { background: rgba(255,255,255,.07); }
 :root[data-bg="laut"] .pfi, :root[data-bg="sawah"] .pfi { color: #fff; }
+
+/* ===== readability over scenes ===== */
+:root[data-glass] .list.dlist { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; border-radius: 0; }
+:root[data-bg="sawah"] { --glass: rgba(8,28,64,.68); }
+:root[data-bg="laut"] { --glass: rgba(8,28,64,.62); }
+:root[data-bg="laut"] .day, :root[data-bg="sawah"] .day { background: rgba(8,26,60,.66); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; color: #fff; }
+:root[data-bg="laut"] .day .dt, :root[data-bg="sawah"] .day .dt { color: #fff; }
+:root[data-bg="laut"] .dayh em, :root[data-bg="sawah"] .dayh em { background: rgba(255,255,255,.18); color: #fff; }
+.stage[data-scene="sawah"][data-time="siang"] .shade, .stage[data-scene="sawah"][data-time="pagi"] .shade { background: rgba(3,14,38,.42); }
+.stage[data-scene="sawah"][data-time="petang"] .shade { background: rgba(3,12,32,.28); }
+.stage[data-scene="laut"][data-time="siang"] .shade, .stage[data-scene="laut"][data-time="pagi"] .shade { background: rgba(3,14,38,.3); }
+
+/* ===== bank-card look for account cards on Home ===== */
+.dbk { display: flex; flex-direction: column; justify-content: space-between; gap: 0; padding: 14px 18px 13px; text-align: left; border: 1px solid rgba(255,255,255,.28); box-shadow: 0 14px 28px rgba(5,14,34,.38), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.25); }
+.dbk::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .5; background: repeating-radial-gradient(circle at 115% -20%, rgba(255,255,255,.10) 0 1px, transparent 1px 7px), radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.2), transparent 55%); }
+.dbk::after { background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.22) 45%, rgba(255,255,255,.06) 52%, transparent 62%); background-size: 260% 100%; background-position: 130% 0; animation: dbkshine 7s ease-in-out infinite; }
+@keyframes dbkshine { 0%, 55% { background-position: 130% 0; } 100% { background-position: -40% 0; } }
+.dbk.hasimg::before { display: none; }
+.dbk-t { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.dbk-n b { display: block; font-size: 16px; line-height: 1.2; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.dbk-n small { display: block; opacity: .8; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; margin-top: 2px; }
+.dbk .ctl { opacity: .85; flex: none; transform: rotate(0deg); }
+.dbk-m { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dbk .emv { position: relative; width: 40px; height: 30px; border-radius: 7px; flex: none; background: linear-gradient(135deg, #f7e3a1 0%, #d7b45a 45%, #b48a32 100%); box-shadow: inset 0 0 0 1px rgba(90,60,10,.45), 0 1px 2px rgba(0,0,0,.3); overflow: hidden; }
+.dbk .emv::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 32%, rgba(90,60,10,.45) 32% 34%, transparent 34% 66%, rgba(90,60,10,.45) 66% 68%, transparent 68%), linear-gradient(0deg, transparent 46%, rgba(90,60,10,.45) 46% 54%, transparent 54%); }
+.dbk .emv::after { content: ""; position: absolute; left: 30%; top: 24%; width: 40%; height: 52%; border-radius: 4px; border: 1px solid rgba(90,60,10,.5); }
+.dbk .dbk-flow { display: flex; flex-direction: column; gap: 1px; align-items: flex-end; font-size: 10.5px; opacity: .92; }
+.dbk .dbk-flow > span { display: flex; align-items: baseline; gap: 4px; }
+.dbk .dbk-flow em { font-style: normal; opacity: .8; }
+.dbk .dbk-flow u { text-decoration: none; opacity: .75; }
+.dbk .dbk-flow b { display: inline; font-size: 12.5px; }
+.dbk .bigbal { display: block; font: 700 27px/1.1 var(--font-display); letter-spacing: .01em; font-variant-numeric: tabular-nums; text-shadow: 0 1px 0 rgba(255,255,255,.28), 0 -1px 0 rgba(0,0,0,.35); }
+.dbk-b { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.dbk .holder { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 1px rgba(0,0,0,.3); }
+.dbk .net { display: flex; flex: none; }
+.dbk .net i { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.5); }
+.dbk .net i + i { margin-left: -11px; background: rgba(255,255,255,.3); mix-blend-mode: screen; }
+@media (max-width: 380px) { .dbk { padding: 11px 14px 10px; } .dbk .bigbal { font-size: 23px; } .dbk .emv { width: 34px; height: 25px; } .dbk-n small { display: none; } .dbk .dbk-flow { font-size: 9.5px; } .dbk .dbk-flow b { font-size: 11.5px; } .dbk .net i { width: 24px; height: 24px; } }
+@media (prefers-reduced-motion: reduce) { .dbk::after { animation: none; } }
 </style>
 </head><body>
 <div class="stage" id="kStage" data-scene="laut" data-time="petang" aria-hidden="true">
@@ -3227,11 +3266,16 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     if (set.length) {
       acc = '<div class="dcards" id="dCards" role="region" aria-label="Your accounts" tabindex="0">' + set.map(function (a) {
         var b = cb.by[a.id], st = KIND_STYLE[a.kind] || KIND_STYLE.cash;
-        return '<button type="button" class="dbk" data-acc="' + esc(a.id) + '" style="--h:' + st[0] + '">' +
+        var kl = a.kind === 'ewallet' ? 'E-wallet' : a.kind === 'bank' ? 'Bank' : a.kind === 'savings' ? 'Savings' : 'Cash';
+        var holder = ((D.settings && D.settings.name) || '').trim() || 'Kira+';
+        return '<button type="button" class="dbk' + (a.img ? ' hasimg' : '') + '" data-acc="' + esc(a.id) + '" style="--h:' + st[0] + '" aria-label="' + esc(a.name) + '">' +
           (a.img ? '<img class="bgimg" alt="" src="' + esc(a.img) + '"><span class="scrim"></span>' : '') +
-          '<span class="dbk-top">' + kindChip(a.kind) + '<span><b>' + esc(a.name) + '</b><small>' + esc(a.kind === 'ewallet' ? 'E-wallet' : a.kind === 'bank' ? 'Bank' : a.kind === 'savings' ? 'Savings' : 'Cash') + '</small></span></span>' +
-          '<span><span class="lb">Balance</span><span class="bigbal num" style="display:block">' + esc(bal(b.bal)) + '</span></span>' +
-          '<span class="dbk-flow"><span>In this month<b class="num">' + esc(bal(inA[a.id] || 0)) + '</b></span><span>Out this month<b class="num">' + esc(bal(outA[a.id] || 0)) + '</b></span></span></button>';
+          '<span class="dbk-t"><span class="dbk-n"><b>' + esc(a.name) + '</b><small>' + kl + '</small></span>' +
+          '<svg class="ctl" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg></span>' +
+          '<span class="dbk-m"><i class="emv"></i><span class="dbk-flow"><span><em>&#8595;</em> <u>In</u><b class="num">' + esc(bal(inA[a.id] || 0)) + '</b></span><span><em>&#8593;</em> <u>Out</u><b class="num">' + esc(bal(outA[a.id] || 0)) + '</b></span></span></span>' +
+          '<span class="bigbal num">' + esc(bal(b.bal)) + '</span>' +
+          '<span class="dbk-b"><span class="holder">' + esc(holder) + '</span><span class="net" aria-hidden="true"><i></i><i></i></span></span>' +
+          '</button>';
       }).join('') + '</div>' + (set.length > 1 ? '<div class="ddots" id="dDots">' + set.map(function (x, i) { return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' : '');
     } else {
       acc = '<p class="dempty">Tell Kira+ how much money you have in each account.</p><button type="button" class="dlink" data-d="me_acc" style="padding:0">Set up accounts &rarr;</button>';
@@ -4680,7 +4724,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     'Plan — monthly budget': 'Pelan — bajet bulanan', 'Accounts — money in hand': 'Akaun — wang di tangan', 'Jar — coin jar': 'Tabung — tabung syiling', 'Transactions — daily tracker': 'Transaksi — penjejak harian', 
     'Account': 'Akaun', 'Bank account': 'Akaun bank', 'Bank account (RM)': 'Akaun bank (RM)', 'Cash in hand (RM)': 'Tunai di tangan (RM)', 'E-wallet (RM)': 'E-dompet (RM)', 'Save balances': 'Simpan baki', 'Match balance': 'Padankan baki', 'Real balance (RM)': 'Baki sebenar (RM)', 'Balance now (RM)': 'Baki sekarang (RM)', 'Move money': 'Pindah wang', 'Use money': 'Guna wang', 'Spend': 'Belanja', 'Receive': 'Terima', 'From': 'Dari', 'To': 'Ke', 'Manage accounts': 'Urus akaun', 'Available balance': 'Baki tersedia', 'Not assigned': 'Belum diperuntukkan',
     'Goal': 'Matlamat', 'New goal': 'Matlamat baharu', 'Create goal': 'Cipta matlamat', 'Target (RM)': 'Sasaran (RM)', 'Saved': 'Disimpan', 'Put in jar': 'Masuk tabung', 'Take out': 'Keluarkan', 'Coins': 'Syiling', 'How many coins': 'Berapa syiling', 'History': 'Sejarah', 'In your jar': 'Dalam tabung anda', 'Jar goal (RM)': 'Sasaran tabung (RM)', 'Put in or take out': 'Masuk atau keluar',
-    'Pay by': 'Bayar sebelum', 'Good morning,': 'Selamat pagi,', 'Good afternoon,': 'Selamat tengah hari,', 'Good evening,': 'Selamat petang,', 'Good night,': 'Selamat malam,', 'Friend': 'Kawan', 'Ask Kira+': 'Tanya Kira+', 'AI helper, reads your data only': 'Pembantu AI, baca data sahaja', 'Save towards a target': 'Simpan untuk sasaran', 'Navy': 'Navy', 'Sea': 'Laut', 'Paddy': 'Sawah', 'Scene time': 'Waktu latar', 'Morning': 'Pagi', 'Noon': 'Siang', 'Evening': 'Petang', 'Night': 'Malam',
+    'Pay by': 'Bayar sebelum', 'In': 'Masuk', 'Out': 'Keluar', 'Good morning,': 'Selamat pagi,', 'Good afternoon,': 'Selamat tengah hari,', 'Good evening,': 'Selamat petang,', 'Good night,': 'Selamat malam,', 'Friend': 'Kawan', 'Ask Kira+': 'Tanya Kira+', 'AI helper, reads your data only': 'Pembantu AI, baca data sahaja', 'Save towards a target': 'Simpan untuk sasaran', 'Navy': 'Navy', 'Sea': 'Laut', 'Paddy': 'Sawah', 'Scene time': 'Waktu latar', 'Morning': 'Pagi', 'Noon': 'Siang', 'Evening': 'Petang', 'Night': 'Malam',
     'Cancel ': 'Batal', 'Appearance': 'Paparan', 'Light': 'Cerah', 'Dark': 'Gelap', 'Auto': 'Auto', 'Accent color': 'Warna aksen', 'Background': 'Latar belakang', 'Default': 'Lalai', 'Blue': 'Biru', 'Teal': 'Teal', 'Green': 'Hijau', 'Violet': 'Ungu', 'Rose': 'Ros', 'Orange': 'Oren', 'Midnight': 'Tengah malam', 'Forest': 'Hutan', 'Sand': 'Pasir', 'Aurora': 'Aurora', 'Ocean': 'Lautan', 'Nebula': 'Nebula', 'Sunset': 'Senja', 'Emerald': 'Zamrud', 'Wine': 'Wain', 'Gold': 'Emas', 'Graphite': 'Grafit',
     'Previous month': 'Bulan sebelum', 'Next month': 'Bulan seterusnya', 'Theme and colors': 'Tema dan warna', 'Change photo': 'Tukar gambar', 'Edit profile': 'Edit profil', 'Notifications': 'Notifikasi', 'Hide amounts': 'Sorok jumlah', 'Show amounts': 'Papar jumlah', 'Optional': 'Pilihan', 'Filter': 'Tapis', 'Period': 'Tempoh', 'Chart type': 'Jenis carta', 'Spending chart': 'Carta perbelanjaan',
     'Biggest category: Housing.': 'Kategori terbesar: Perumahan.', 'Great work.': 'Syabas.', 'Good to know': 'Perlu tahu', 'Last added': 'Terakhir ditambah', 'Next bill': 'Bil seterusnya', 'Bills due': 'Bil perlu dibayar', 'Usage': 'Penggunaan', 'Where it went': 'Ke mana ia pergi', 'Where your income goes': 'Ke mana pendapatan anda pergi', 'Income and spending': 'Pendapatan dan perbelanjaan', 'Recent activity': 'Aktiviti terkini',
