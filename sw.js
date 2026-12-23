@@ -1,5 +1,5 @@
 // Kira service worker: network-first so updates show up, cache fallback for offline.
-const CACHE = 'kiraplus-app-v3';
+const CACHE = 'kiraplus-app-v4';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
