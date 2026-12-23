@@ -1005,6 +1005,23 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 #viewD > #d_cats { order: 5; }
 #viewD > #d_left { order: 6; }
 #viewD > #d_bud { order: 7; }
+
+/* ===== mockup look: header greeting, segmented tabs, profile tiles ===== */
+.nh-gr { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.nh-gr > span { display: flex; flex-direction: column; min-width: 0; }
+.nh-gr small { font-size: 12.5px; opacity: .78; }
+.nh-gr b { font: 700 18px var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nhero .nh-gr .dav { width: 46px; height: 46px; border: 2px solid rgba(255,255,255,.55); flex: none; }
+:root .subnav { display: flex; gap: 4px; padding: 4px; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--line); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+:root .subnav button { flex: 1 1 0; min-width: 0; border: 0 !important; background: transparent !important; color: var(--muted); border-radius: 14px; padding: 10px 4px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-backdrop-filter: none; backdrop-filter: none; transition: background .2s, color .2s; }
+:root .subnav button[aria-pressed="true"] { background: linear-gradient(135deg, #3b7bff, #2457d6) !important; color: #fff !important; box-shadow: 0 4px 12px rgba(36,87,214,.4); }
+.pftiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pft { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; text-align: left; color: var(--fg); font: inherit; cursor: pointer; padding: 16px; }
+.pft b { display: block; font-size: 15px; }
+.pft small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+.pfi { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: color-mix(in srgb, var(--fg) 8%, transparent); border: 1px solid var(--line); color: var(--accent); }
+:root[data-bg="laut"] .pf-row, :root[data-bg="sawah"] .pf-row { background: rgba(255,255,255,.07); }
+:root[data-bg="laut"] .pfi, :root[data-bg="sawah"] .pfi { color: #fff; }
 </style>
 </head><body>
 <div class="stage" id="kStage" data-scene="laut" data-time="petang" aria-hidden="true">
@@ -3166,6 +3183,10 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 
   // ---------- Home ----------
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function greeting() {
+    var hr = new Date().getHours();
+    return hr < 11 ? 'Good morning,' : hr < 15 ? 'Good afternoon,' : hr < 19 ? 'Good evening,' : 'Good night,';
+  }
   function hdrAvatar(cls) {
     var st = D.settings || {}, nm = (st.name || '').trim();
     return '<button type="button" class="dav' + (cls ? ' ' + cls : '') + '" data-d="me" aria-label="Profile">' +
@@ -3206,7 +3227,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     var soon = m === thisMonth ? left.filter(function (r) { return r.day - now.getDate() <= 3; }).length : 0;
     var rate = mt.inc > 0 ? (mt.inc - mt.exp) / mt.inc : null;
     var status = mt.inc === 0 && mt.exp === 0 ? 'Add your first transaction to begin' : mt.exp > mt.inc ? 'Spending is higher than income this month' : rate !== null && rate >= 0.2 ? 'Your finances are in good shape' : 'Keep an eye on your spending';
-    var h = '<section class="nhero"><div class="nh-top"><span class="logo">' + LOGO + '<b>Kira+</b></span><span class="nh-r"><button type="button" class="nh-ic" data-d="ask" aria-label="Ask Kira+"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button><button type="button" class="nh-ic" data-d="bell" aria-label="Notifications">' + BELL + (soon ? '<i class="badge">' + soon + '</i>' : '') + '</button>' + hdrAvatar() + '</span></div>' +
+    var h = '<section class="nhero"><div class="nh-top"><span class="nh-gr">' + hdrAvatar() + '<span><small>' + greeting() + '</small><b>' + esc(((D.settings && D.settings.name) || '').trim() || 'Friend') + '</b></span></span><span class="nh-r"><button type="button" class="nh-ic" data-d="ask" aria-label="Ask Kira+"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button><button type="button" class="nh-ic" data-d="bell" aria-label="Notifications">' + BELL + (soon ? '<i class="badge">' + soon + '</i>' : '') + '</button></span></div>' +
       '<div class="nh-mo"><span class="mpill"><button type="button" data-dm="-1" aria-label="Previous month">&#8249;</button><span>' + esc(monthLabel(m)) + '</span><button type="button" data-dm="1" aria-label="Next month"' + (m >= thisMonth ? ' disabled' : '') + '>&#8250;</button></span><button type="button" class="chip" data-d="sum">This month summary</button></div>' +
       '<div class="nh-card"><div class="nh-l"><span>' + (tb.accounts ? 'Total balance' : 'Balance so far') + '</span><button type="button" class="nh-eye" data-d="hide" aria-pressed="' + !!ui.hide + '" aria-label="' + (ui.hide ? 'Show amounts' : 'Hide amounts') + '">' + (ui.hide ? EYEOFF : EYE) + '</button></div>' +
       '<div class="nh-big num">' + esc(bal(tb.v)) + '</div><p class="nh-st">' + status + '</p></div>' +
@@ -3432,6 +3453,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     });
   }
   var CHEV = '<b class="chev">&#8250;</b>';
+  function ptile(id, title, sub, path) { return '<button type="button" class="dc pft" data-p="' + id + '"><span class="pfi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg></span><span><b>' + title + '</b><small>' + sub + '</small></span></button>'; }
   function prow(id, title, sub) { return '<button type="button" class="pf-row" data-p="' + id + '"><span><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + CHEV + '</button>'; }
   function renderProfile() {
     if (ui.view !== 'me') return;
@@ -3449,8 +3471,8 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
       h = '<section class="dc pfcard"><button type="button" class="dav big" data-p="set" aria-label="Edit profile">' + (st.avatar ? '<img alt="" src="' + esc(st.avatar) + '">' : esc((nm[0] || 'K').toUpperCase())) + '</button><div><b>' + esc(nm || 'Kira+ user') + '</b><span>Personal finance</span></div><button type="button" class="chip" data-p="set">Edit</button></section>' +
         '<section class="dc"><h2 class="dh2">Account summary</h2><div class="pfsum"><div><span>Total balance</span><b class="num">' + esc(bal(tb.v)) + '</b></div><div><span>Accounts</span><b>' + accN + '</b></div><div><span>Goals</span><b>' + goalsN + '</b></div><div><span>Fixed bills</span><b>' + fixedN + '</b></div></div></section>' +
         '<section class="dc motto"><b>Small steps, steady savings.</b><span>Every ringgit you track is a ringgit you control.</span></section>' +
-        '<section class="dc pf"><h2 class="dh2">My tools</h2><div class="pf-list">' + prow('plan', 'Monthly plan', 'Fixed bills and flexible budget') + prow('acc', 'My accounts', 'Balances and card photos') + prow('goals', 'Savings goals') + prow('jar', 'Coin jar', 'Daily coin savings') + '</div></section>' +
-        '<section class="dc pf"><h2 class="dh2">Settings</h2><div class="pf-list">' + prow('set', 'My profile', 'Name, photo, hide amounts') + prow('theme', 'Theme and colours', 'Navy, dark mode, accents') + prow('lang', 'Language', ui.lang === 'ms' ? 'Bahasa Melayu' : 'English') + prow('bk', 'Backup and sync') + prow('rs', 'Restore backup') + prow('ex', 'Export transactions (CSV)') + prow('im', 'Import transactions (CSV)') + prow('help', 'Help and support') + prow('about', 'About the app', 'Kira+ 2.0') + '</div></section>' +
+        '<div class="pftiles">' + ptile('plan', 'Monthly plan', 'Fixed bills and flexible budget', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>') + ptile('acc', 'My accounts', 'Balances and card photos', '<path d="M3 7a2 2 0 0 1 2-2h14v4"/><path d="M3 7v11a2 2 0 0 0 2 2h16V9H5a2 2 0 0 1-2-2z"/><circle cx="17" cy="14.5" r="1"/>') + ptile('goals', 'Savings goals', 'Save towards a target', '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>') + ptile('jar', 'Coin jar', 'Daily coin savings', '<path d="M7 3h10v3H7z"/><path d="M6 6h12v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M10 13h4"/>') + '</div>' +
+        '<section class="dc pf"><h2 class="dh2">Settings</h2><div class="pf-list">' + prow('ask', 'Ask Kira+', 'AI helper, reads your data only') + prow('set', 'My profile', 'Name, photo, hide amounts') + prow('theme', 'Theme and colours', 'Navy, dark mode, accents') + prow('lang', 'Language', ui.lang === 'ms' ? 'Bahasa Melayu' : 'English') + prow('bk', 'Backup and sync') + prow('rs', 'Restore backup') + prow('ex', 'Export transactions (CSV)') + prow('im', 'Import transactions (CSV)') + prow('help', 'Help and support') + prow('about', 'About the app', 'Kira+ 2.0') + '</div></section>' +
         (window.kiraSignOut ? '<button type="button" class="ghost wide" data-p="out">Log out</button>' : '');
     }
     var f = document.activeElement && document.activeElement.id === 'pfName';
@@ -3468,6 +3490,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     else if (w === 'plan' || w === 'acc' || w === 'goals' || w === 'jar') go('me', w);
     else if (w === 'theme') { try { window.scrollTo(0, 0); } catch (x) {} $('themeBtn').click(); }
     else if (w === 'lang') go('me', 'set');
+    else if (w === 'ask') openAsk();
     else if (w === 'bk') $('bkBtn').click();
     else if (w === 'rs') $('rsBtn').click();
     else if (w === 'ex') $('exportBtn').click();
@@ -4681,7 +4704,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     'Plan — monthly budget': 'Pelan — bajet bulanan', 'Accounts — money in hand': 'Akaun — wang di tangan', 'Jar — coin jar': 'Tabung — tabung syiling', 'Transactions — daily tracker': 'Transaksi — penjejak harian', 
     'Account': 'Akaun', 'Bank account': 'Akaun bank', 'Bank account (RM)': 'Akaun bank (RM)', 'Cash in hand (RM)': 'Tunai di tangan (RM)', 'E-wallet (RM)': 'E-dompet (RM)', 'Save balances': 'Simpan baki', 'Match balance': 'Padankan baki', 'Real balance (RM)': 'Baki sebenar (RM)', 'Balance now (RM)': 'Baki sekarang (RM)', 'Move money': 'Pindah wang', 'Use money': 'Guna wang', 'Spend': 'Belanja', 'Receive': 'Terima', 'From': 'Dari', 'To': 'Ke', 'Manage accounts': 'Urus akaun', 'Available balance': 'Baki tersedia', 'Not assigned': 'Belum diperuntukkan',
     'Goal': 'Matlamat', 'New goal': 'Matlamat baharu', 'Create goal': 'Cipta matlamat', 'Target (RM)': 'Sasaran (RM)', 'Saved': 'Disimpan', 'Put in jar': 'Masuk tabung', 'Take out': 'Keluarkan', 'Coins': 'Syiling', 'How many coins': 'Berapa syiling', 'History': 'Sejarah', 'In your jar': 'Dalam tabung anda', 'Jar goal (RM)': 'Sasaran tabung (RM)', 'Put in or take out': 'Masuk atau keluar',
-    'Pay by': 'Bayar sebelum', 'Sea': 'Laut', 'Paddy': 'Sawah', 'Scene time': 'Waktu latar', 'Morning': 'Pagi', 'Noon': 'Siang', 'Evening': 'Petang', 'Night': 'Malam',
+    'Pay by': 'Bayar sebelum', 'Good morning,': 'Selamat pagi,', 'Good afternoon,': 'Selamat tengah hari,', 'Good evening,': 'Selamat petang,', 'Good night,': 'Selamat malam,', 'Friend': 'Kawan', 'Ask Kira+': 'Tanya Kira+', 'AI helper, reads your data only': 'Pembantu AI, baca data sahaja', 'Save towards a target': 'Simpan untuk sasaran', 'Sea': 'Laut', 'Paddy': 'Sawah', 'Scene time': 'Waktu latar', 'Morning': 'Pagi', 'Noon': 'Siang', 'Evening': 'Petang', 'Night': 'Malam',
     'Cancel ': 'Batal', 'Appearance': 'Paparan', 'Light': 'Cerah', 'Dark': 'Gelap', 'Auto': 'Auto', 'Accent color': 'Warna aksen', 'Background': 'Latar belakang', 'Default': 'Lalai', 'Blue': 'Biru', 'Teal': 'Teal', 'Green': 'Hijau', 'Violet': 'Ungu', 'Rose': 'Ros', 'Orange': 'Oren', 'Midnight': 'Tengah malam', 'Forest': 'Hutan', 'Sand': 'Pasir', 'Aurora': 'Aurora', 'Ocean': 'Lautan', 'Nebula': 'Nebula', 'Sunset': 'Senja', 'Emerald': 'Zamrud', 'Wine': 'Wain', 'Gold': 'Emas', 'Graphite': 'Grafit',
     'Previous month': 'Bulan sebelum', 'Next month': 'Bulan seterusnya', 'Theme and colors': 'Tema dan warna', 'Change photo': 'Tukar gambar', 'Edit profile': 'Edit profil', 'Notifications': 'Notifikasi', 'Hide amounts': 'Sorok jumlah', 'Show amounts': 'Papar jumlah', 'Optional': 'Pilihan', 'Filter': 'Tapis', 'Period': 'Tempoh', 'Chart type': 'Jenis carta', 'Spending chart': 'Carta perbelanjaan',
     'Biggest category: Housing.': 'Kategori terbesar: Perumahan.', 'Great work.': 'Syabas.', 'Good to know': 'Perlu tahu', 'Last added': 'Terakhir ditambah', 'Next bill': 'Bil seterusnya', 'Bills due': 'Bil perlu dibayar', 'Usage': 'Penggunaan', 'Where it went': 'Ke mana ia pergi', 'Where your income goes': 'Ke mana pendapatan anda pergi', 'Income and spending': 'Pendapatan dan perbelanjaan', 'Recent activity': 'Aktiviti terkini',
