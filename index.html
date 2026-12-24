@@ -1209,6 +1209,26 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .dstack .dbk.back > *:not(.bgimg):not(.scrim) { opacity: 0; }
 .budstrip .ring b { color: var(--fg); }
 :root[data-glass] .budstrip .ring b { color: #fff; }
+
+/* mockup v4.3: beza yang tinggal */
+.bnav{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 10px)!important}
+.bnav-in{border-radius:99px;height:66px;background:rgba(10,24,58,.94);border:1px solid rgba(255,255,255,.16)}
+#d_acc{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-left:0!important;padding-right:0!important}
+.v4hero .nh-big{white-space:nowrap;font-size:clamp(30px,10.5vw,40px)}
+html[data-theme=dark] .dc:not(#d_acc){background-color:rgba(11,26,62,.86)}
+.pfcard~.dc:not(.pf):not(.pft){display:none}
+.pftiles{grid-auto-rows:1fr}
+body:has(.bt[data-tab=an][aria-current]) .moon,body:has(.bt[data-tab=me][aria-current]) .moon{display:none}
+@media (max-width:380px){.v4hero~* b.num,#viewA .num{letter-spacing:-.2px}}
+
+/* kemas untuk fon besar */
+.v4hero .v4r1{flex-wrap:wrap}
+.v4hero .v4r1 .mpill{flex:0 0 100%;box-sizing:border-box;justify-content:space-between;margin:2px 0 0}
+*:has(>.an-side){flex-wrap:wrap}
+.an-side{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;justify-content:space-between;gap:8px;width:100%;min-width:0;margin:0}
+.an-side .an-bud{white-space:normal;max-width:100%}
+.nh-top *{text-overflow:clip!important}.nh-top [class*=chip],.nh-top [class*=pill],.nh-top [class*=health]{max-width:none!important;font-size:11.5px}
+.aichip,.aichip *{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-align:left}.aichip{max-width:100%!important;font-size:11px!important;line-height:1.25}
 </style>
 </head><body>
 <div class="stage" id="kStage" data-scene="laut" data-time="petang" aria-hidden="true">
