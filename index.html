@@ -1210,25 +1210,20 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .budstrip .ring b { color: var(--fg); }
 :root[data-glass] .budstrip .ring b { color: #fff; }
 
-/* mockup v4.3: beza yang tinggal */
-.bnav{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 10px)!important}
-.bnav-in{border-radius:99px;height:66px;background:rgba(10,24,58,.94);border:1px solid rgba(255,255,255,.16)}
-#d_acc{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-left:0!important;padding-right:0!important}
-.v4hero .nh-big{white-space:nowrap;font-size:clamp(30px,10.5vw,40px)}
-html[data-theme=dark] .dc:not(#d_acc){background-color:rgba(11,26,62,.86)}
-.pfcard~.dc:not(.pf):not(.pft){display:none}
-.pftiles{grid-auto-rows:1fr}
-body:has(.bt[data-tab=an][aria-current]) .moon,body:has(.bt[data-tab=me][aria-current]) .moon{display:none}
-@media (max-width:380px){.v4hero~* b.num,#viewA .num{letter-spacing:-.2px}}
-
-/* kemas untuk fon besar */
-.v4hero .v4r1{flex-wrap:wrap}
-.v4hero .v4r1 .mpill{flex:0 0 100%;box-sizing:border-box;justify-content:space-between;margin:2px 0 0}
-*:has(>.an-side){flex-wrap:wrap}
-.an-side{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;justify-content:space-between;gap:8px;width:100%;min-width:0;margin:0}
-.an-side .an-bud{white-space:normal;max-width:100%}
-.nh-top *{text-overflow:clip!important}.nh-top [class*=chip],.nh-top [class*=pill],.nh-top [class*=health]{max-width:none!important;font-size:11.5px}
-.aichip,.aichip *{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-align:left}.aichip{max-width:100%!important;font-size:11px!important;line-height:1.25}
+/* ===== Navy gelap: biru laut dalam, kad bergaris halus ===== */
+@media (prefers-color-scheme: dark) {
+  :root[data-bg="default"]:not([data-theme="light"]) { --bg: #051433; --surface: #07173b; --fg: #EEF3FF; --muted: #8FA6CF; --line: #1B2F5C; --accent-fg: #04122E; --pos-bg: #0B2F2E; --neg-bg: #36203A; }
+}
+:root[data-bg="default"][data-theme="dark"] { --bg: #051433; --surface: #07173b; --fg: #EEF3FF; --muted: #8FA6CF; --line: #1B2F5C; --accent-fg: #04122E; --pos-bg: #0B2F2E; --neg-bg: #36203A; }
+:root[data-bg="default"][data-theme="dark"] body { background: linear-gradient(180deg, #051433 0%, #050f2a 55%, #030b1e 100%) fixed; }
+:root[data-bg="default"][data-theme="dark"] .dc { background: linear-gradient(180deg, rgba(10,30,75,.55), rgba(6,22,60,.6)); border-color: #1B2F5C; box-shadow: none; }
+:root[data-bg="default"][data-theme="dark"] .bnav { background: rgba(11,26,57,.94); border-color: #14264f; }
+:root[data-bg="default"][data-theme="dark"] .okp { background: rgba(52,211,153,.16); color: #6ee7b7; }
+:root[data-bg="default"][data-theme="dark"] .okp.warn { background: rgba(251,191,36,.16); color: #fcd34d; }
+:root[data-bg="default"][data-theme="dark"] .okp.over { background: rgba(251,113,133,.16); color: #fda4af; }
+:root[data-bg="default"][data-theme="dark"] .budstrip .ring::before { background: #07173b; }
+:root[data-bg="default"][data-theme="dark"] .v4t small, :root[data-bg="default"][data-theme="dark"] .remp .rt small { color: #8FA6CF; }
+:root[data-bg="default"][data-theme="dark"] .list li + li, :root[data-bg="default"][data-theme="dark"] .dlist li + li { border-color: #1B2F5C; }
 </style>
 </head><body>
 <div class="stage" id="kStage" data-scene="laut" data-time="petang" aria-hidden="true">
