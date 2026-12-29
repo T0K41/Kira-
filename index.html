@@ -1206,7 +1206,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .dstack.drag .dbk { transition: none; }
 .ddots { margin-top: 0; }
 .dstack .dbk > * { transition: opacity .25s; }
-.dstack .dbk.back > *:not(.bgimg):not(.scrim) { opacity: 0; }
+.dstack .dbk.back > *:not(.bgimg):not(.scrim):not(.thsvg) { opacity: 0; }
 .budstrip .ring b { color: var(--fg); }
 :root[data-glass] .budstrip .ring b { color: #fff; }
 
@@ -1224,6 +1224,70 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 :root[data-bg="default"][data-theme="dark"] .budstrip .ring::before { background: #07173b; }
 :root[data-bg="default"][data-theme="dark"] .v4t small, :root[data-bg="default"][data-theme="dark"] .remp .rt small { color: #8FA6CF; }
 :root[data-bg="default"][data-theme="dark"] .list li + li, :root[data-bg="default"][data-theme="dark"] .dlist li + li { border-color: #1B2F5C; }
+
+/* ===== DuitNow QR: kad flip ===== */
+.dbk .qrb{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none;color:#fff;cursor:pointer}
+.dbk-bk{position:absolute!important;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 14px;z-index:3}
+.dbk.flip .dbk-bk{display:flex}
+.dbk.flip>:not(.dbk-bk):not(.bgimg):not(.scrim):not(.thsvg){visibility:hidden}
+.dbk.flip .scrim{background:rgba(0,0,0,.45)}
+.dbk-bk .bkt{position:absolute;left:16px;top:12px;font-size:10px;font-weight:700;letter-spacing:1px;opacity:.85}
+.dbk-bk .bkh{position:absolute;right:14px;top:12px;font-size:10px;opacity:.7}
+.dbk-bk .bkq{background:#fff;border-radius:12px;padding:6px;height:52%;aspect-ratio:1;display:block;margin-top:8px}
+.dbk-bk .bkq img{width:100%;height:100%;object-fit:contain;display:block}
+.dbk-bk .bkw{font-size:12.5px;font-weight:700;text-align:center;line-height:1.2}
+.dbk-bk .bkw small{display:block;font-size:9.5px;opacity:.75;font-weight:500}
+.dbk-bk .bka{display:flex;gap:6px;margin-top:2px}
+.dbk-bk .bka>span{font-size:10.5px;font-weight:600;padding:5px 9px;border-radius:9px;background:rgba(255,255,255,.22);cursor:pointer;white-space:nowrap}
+.dbk-bk .bka>span:first-child{background:#fff;color:#0b1a39}
+.qrsh{width:100%;max-width:420px;margin:0;display:block}.qrsh button.primary,.qrsh button.wide{width:100%;margin-top:8px}
+.qrprev{display:flex;justify-content:center;margin-bottom:10px}
+.qrprev img{height:min(46vh,380px);width:auto;max-width:100%;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.qrlooks{display:flex;gap:6px;margin-bottom:12px}
+.qrlooks button{flex:1;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:12px;padding:9px 4px;font:inherit;font-size:13px;font-weight:600}
+.qrlooks button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+
+/* ===== Galeri kad ===== */
+.dbk .thsvg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.dbk.hasth::before{display:none}
+.dbk.hasth>*:not(.thsvg){z-index:1}
+.dbk.lt{color:#14213d}.dbk.lt .emv{box-shadow:inset 0 0 0 1px rgba(90,60,10,.45)}
+.dbk.lt .bigbal,.dbk.lt .holder,.dbk.lt .dbk-n b{text-shadow:none}
+.acard .thsvg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.acard.hasth::before{display:none}
+.acard.hasth>:not(.thsvg):not(.cic){position:relative;z-index:1}
+.acard.lt{color:#14213d}
+.gl-back{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto}
+.gl{max-width:460px;margin:0 auto;padding:14px 16px 90px}
+.gl-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:12px}
+.gl-top b{font-size:17px}
+.gl-x{background:none;border:0;color:var(--accent);font:inherit;font-size:14.5px;font-weight:600;padding:6px 0;text-align:left;cursor:pointer}
+.gl-tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--surface) 80%,transparent)}
+.gl-tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13.5px;font-weight:600;padding:9px 0;border-radius:12px;cursor:pointer}
+.gl-tabs button.on{background:var(--accent);color:var(--accent-fg,#fff)}
+.gl-s{display:flex;align-items:center;gap:8px;margin:10px 0 14px;padding:0 12px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--muted)}
+.gl-s input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--fg);font:inherit;font-size:14px;padding:12px 0}
+.gl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px}
+.gl-it{background:none;border:0;padding:0;text-align:left;color:var(--fg);font:inherit;cursor:pointer}
+.gl-it b{display:block;font-size:13.5px;margin-top:7px}.gl-it small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.gl-cd{position:relative;display:block;aspect-ratio:1.586;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18)}
+.gl-cd svg{position:absolute;inset:0;width:100%;height:100%}
+.gl-cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gl-cd::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0,rgba(255,255,255,.2),transparent 55%)}
+.gl-cd .ch{position:absolute;left:10px;top:34%;width:24px;height:18px;border-radius:4px;background:linear-gradient(135deg,#f7e3a1,#d7b45a 45%,#b48a32);z-index:2}
+.gl-cd.big{border-radius:20px;margin-bottom:12px}.gl-cd.big .ch{width:36px;height:27px;left:16px}
+.gl-it.sel .gl-cd{outline:2px solid var(--accent);outline-offset:2px}
+.gl-add{display:grid;place-items:center;text-align:center;border:1.5px dashed var(--line);background:transparent;box-shadow:none;color:var(--accent);font-size:13px;font-weight:600;line-height:1.4}
+.gl-add::after{display:none}
+.gl-empty{text-align:center;color:var(--muted);font-size:13px;padding:26px 8px;line-height:1.6}
+.gl-sheet{position:fixed;left:0;right:0;bottom:0;z-index:72;max-width:460px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:16px 16px 22px;box-shadow:0 -14px 40px rgba(0,0,0,.45)}
+.gl-sht{display:flex;justify-content:space-between;align-items:center}.gl-sht b{font-size:17px}
+.gl-sht .gl-x{color:var(--muted);font-size:16px;padding:4px 6px}
+.gl-sub{font-size:12px;color:var(--muted);margin:2px 0 10px}
+.gl-ac{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.gl-ac button{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:12px;padding:9px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.gl-ac button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.gl-shc .primary,.gl-shc .wide{width:100%;margin-top:8px}
 </style>
 </head><body>
 <div class="stage" id="kStage" data-scene="laut" data-time="petang" aria-hidden="true">
@@ -1865,6 +1929,26 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     <button class="ghost wide" type="button" id="dqManage">Manage accounts</button>
   </form>
 </div>
+<input type="file" id="qrFile" accept="image/*" hidden>
+<div class="gl-back" id="glBack" hidden>
+  <div class="gl" role="dialog" aria-modal="true" aria-label="Card gallery">
+    <div class="gl-top"><button type="button" class="gl-x" id="glClose">Close</button><b>Card gallery</b><span></span></div>
+    <div class="gl-tabs" id="glTabs" role="tablist"><button type="button" data-gt="p" class="on">Picks</button><button type="button" data-gt="n">New</button><button type="button" data-gt="m">My cards</button></div>
+    <label class="gl-s"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="glQ" autocomplete="off" placeholder="Search designs, like blue or flower"></label>
+    <div id="glBody"></div>
+  </div>
+  <div class="gl-sheet" id="glSheet" hidden></div>
+</div>
+<div class="qa-back" id="qrBack" hidden>
+  <div class="panel qrsh" role="dialog" aria-modal="true" aria-label="Share DuitNow QR">
+    <div class="panel-head"><h2>Share your QR</h2><button type="button" class="ghost" id="qrClose" aria-label="Close">&#10005;</button></div>
+    <p class="sub" style="margin:0 0 10px">Pick a look, then send it as a picture.</p>
+    <div class="qrprev"><img id="qrPrev" alt="QR preview"></div>
+    <div class="qrlooks" id="qrLooks" role="group" aria-label="Look"></div>
+    <button class="primary" type="button" id="qrShare">Share picture</button>
+    <button class="ghost wide" type="button" id="qrSave">Save to device</button>
+  </div>
+</div>
 <input type="file" id="icFile" accept="image/*" hidden>
 <div class="qa-back" id="icBack" hidden>
   <div class="panel qa plus-sheet" role="dialog" aria-modal="true" aria-label="Icon">
@@ -2306,6 +2390,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     S = ui.demo ? DEMO : D;
     if (syncCats()) { fillCategories(); fillQ(); fillFx(); if (ui.dqId) dqFill(); }
     fillAccts();
+    if (typeof glPaint === 'function') glPaint();
     renderTop(); renderTrend(); renderLedger(); renderBars(); renderGoals(); renderRecs(); renderFoot(); renderV2(); renderV3(); renderV4(); renderDash(); renderFixed(); renderAna(); renderProfile(); renderAn(); syncFab();
   }
 
@@ -3453,13 +3538,15 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
         var b = cb.by[a.id], st = KIND_STYLE[a.kind] || KIND_STYLE.cash;
         var kl = a.kind === 'ewallet' ? 'E-wallet' : a.kind === 'bank' ? 'Bank' : a.kind === 'savings' ? 'Savings' : 'Cash';
         var holder = ((D.settings && D.settings.name) || '').trim() || 'Kira+';
-        return '<button type="button" class="dbk' + (a.img ? ' hasimg' : '') + '" data-acc="' + esc(a.id) + '" style="--h:' + st[0] + '" aria-label="' + esc(a.name) + '">' +
-          (a.img ? '<img class="bgimg" alt="" src="' + esc(a.img) + '"><span class="scrim"></span>' : '') +
+        var th = !a.img && thById(a.theme);
+        return '<button type="button" class="dbk' + (a.img ? ' hasimg' : '') + (th ? ' hasth' + (th.lt ? ' lt' : '') : '') + (a.qr && ui.qrFlip === a.id ? ' flip' : '') + '" data-acc="' + esc(a.id) + '" style="--h:' + st[0] + '" aria-label="' + esc(a.name) + '">' +
+          (a.img ? '<img class="bgimg" alt="" src="' + esc(a.img) + '"><span class="scrim"></span>' : th ? thSvg(th, 'd' + a.id) : '') +
           '<span class="dbk-t"><span class="dbk-n"><b>' + esc(a.name) + '</b><small>' + kl + '</small></span>' +
-          '<svg class="ctl" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M12 6a8.5 8.5 0 0 1 0 12"/><path d="M15.5 3.5a12 12 0 0 1 0 17"/></svg></span>' +
+          '<span class="qrb" role="button" tabindex="0" data-qr="' + esc(a.id) + '" aria-label="' + (a.qr ? 'Show DuitNow QR' : 'Add DuitNow QR') + '">' + QRIC + '</span></span>' +
           '<span class="dbk-m"><i class="emv"></i><span class="dbk-flow"><span><em>&#8595;</em> <u>In</u><b class="num">' + esc(bal(inA[a.id] || 0)) + '</b></span><span><em>&#8593;</em> <u>Out</u><b class="num">' + esc(bal(outA[a.id] || 0)) + '</b></span></span></span>' +
           '<span class="bigbal num">' + esc(bal(b.bal)) + '</span>' +
           '<span class="dbk-b"><span class="holder">' + esc(holder) + '</span><span class="net" aria-hidden="true"><i></i><i></i></span></span>' +
+          qrBack(a, holder) +
           '</button>';
       }).join('') + '</div>' + (set.length > 1 ? '<div class="ddots" id="dDots">' + set.map(function (x, i) { return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' : '');
     } else {
@@ -3497,6 +3584,230 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   }
 
   // Stacked bank cards: swipe/drag the front card, the ones behind peek out
+
+
+  // ---------- Card gallery: original designs drawn as small SVGs ----------
+  var TH = [
+    { id: 'ombak', n: 'Ocean waves', t: 'blue sea water wave ombak biru laut', a: '#00c6d7', b: '#0a4fe0', x: function () { return '<path d="M0 62C30 40 55 80 90 58S150 40 200 60V126H0Z" fill="#fff" fill-opacity=".18"/><path d="M0 84C35 64 60 100 100 80S160 64 200 82V126H0Z" fill="#fff" fill-opacity=".18"/>'; } },
+    { id: 'songket', n: 'Songket', t: 'red gold tradition geometric merah emas', a: '#6a1230', b: '#1d0610', x: function (u) { return '<defs><pattern id="' + u + 'p" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 8H16M8 0V16" stroke="#ffd27a" stroke-opacity=".28" stroke-width="1.2"/><rect x="6" y="6" width="4" height="4" fill="#ffd27a" fill-opacity=".35"/></pattern></defs><rect width="200" height="126" fill="url(#' + u + 'p)"/>'; } },
+    { id: 'bunga', n: 'Hibiscus', t: 'flower red green bunga raya merah hijau', a: '#12513a', b: '#06241a', x: function () { var o = ''; [0, 72, 144, 216, 288].forEach(function (r) { o += '<ellipse cx="0" cy="-26" rx="15" ry="27" fill="#ff4d5e" fill-opacity=".38" transform="rotate(' + r + ')"/>'; }); return '<g transform="translate(150 70) scale(.8)">' + o + '<circle r="8" fill="#ffd27a" fill-opacity=".6"/></g>'; } },
+    { id: 'bandar', n: 'City night', t: 'purple blue night city dark malam bandar ungu', a: '#1b1f5e', b: '#07081f', x: function () { var o = '<g fill="#0a0c2e">'; [[10, 70, 18], [30, 52, 16], [50, 78, 14], [66, 40, 20], [90, 64, 16], [110, 48, 18], [132, 76, 14], [148, 58, 20], [172, 70, 22]].forEach(function (r) { o += '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + (126 - r[1]) + '"/>'; }); o += '</g><g fill="#fff" fill-opacity=".7">'; [[20, 14], [70, 22], [120, 10], [170, 24], [150, 40], [40, 34]].forEach(function (c) { o += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="1.3"/>'; }); return o + '</g>'; } },
+    { id: 'holo', n: 'Holographic', t: 'silver rainbow shiny bright perak pelangi', lt: 1, s: [[0, '#c9d1dc'], [.3, '#f3d1ff'], [.55, '#bfe9ff'], [.78, '#fff3c4'], [1, '#c9d1dc']] },
+    { id: 'emas', n: 'Black gold', t: 'black gold luxury dark hitam emas mewah', a: '#26262c', b: '#050507', x: function () { return '<path d="M0 100C60 60 120 120 200 40" stroke="#e8c26a" stroke-width="3" fill="none" stroke-opacity=".85"/><path d="M0 112C60 72 120 132 200 52" stroke="#e8c26a" stroke-width="1.2" fill="none" stroke-opacity=".5"/>'; } },
+    { id: 'senja', n: 'Sunset', t: 'orange purple dusk evening jingga ungu senja', a: '#ff9a3c', b: '#6a2a9c', x: function () { return '<circle cx="100" cy="86" r="30" fill="#ffe08a" fill-opacity=".9"/><rect y="86" width="200" height="40" fill="#3a1666" fill-opacity=".55"/>'; } },
+    { id: 'hutan', n: 'Forest', t: 'green tree nature hijau pokok alam', a: '#2eae6a', b: '#073a1e', x: function () { var o = '<g fill="#052a15" fill-opacity=".7">'; [[16, 26], [52, 34], [92, 22], [132, 32], [170, 24]].forEach(function (t) { o += '<path d="M' + t[0] + ' 126L' + (t[0] + 16) + ' ' + (126 - t[1] * 2.2) + 'L' + (t[0] + 32) + ' 126Z"/>'; }); return o + '</g>'; } },
+    { id: 'batik', n: 'Batik', t: 'blue tradition pattern biru corak', a: '#244aa8', b: '#0c1c52', x: function (u) { return '<defs><pattern id="' + u + 'p" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="7" fill="none" stroke="#fff" stroke-opacity=".28"/><circle cx="11" cy="11" r="2.4" fill="#fff" fill-opacity=".35"/></pattern></defs><rect width="200" height="126" fill="url(#' + u + 'p)"/>'; } },
+    { id: 'neon', n: 'Neon', t: 'pink purple neon dark merah jambu ungu gelap', a: '#1a0b3a', b: '#07030f', x: function () { return '<path d="M0 100L70 40L120 90L200 20" stroke="#ff3da0" stroke-width="3" fill="none"/><path d="M0 112L70 52L120 102L200 32" stroke="#3de6ff" stroke-width="3" fill="none" stroke-opacity=".9"/>'; } },
+    { id: 'pastel', n: 'Pastel', t: 'pink blue soft bright merah jambu biru lembut', lt: 1, s: [[0, '#ffc3e4'], [.5, '#e2c9ff'], [1, '#b6d4ff']] },
+    { id: 'awan', n: 'Clouds', t: 'sky blue white cloud biru langit putih awan', a: '#5db3ff', b: '#2a6fe0', x: function () { return '<g fill="#fff" fill-opacity=".8"><ellipse cx="50" cy="90" rx="34" ry="14"/><ellipse cx="78" cy="82" rx="26" ry="14"/><ellipse cx="150" cy="60" rx="30" ry="11"/><ellipse cx="172" cy="54" rx="20" ry="10"/></g>'; } }
+  ];
+  function thById(id) { if (!id) return null; for (var i = 0; i < TH.length; i++) if (TH[i].id === id) return TH[i]; return null; }
+  function thSvg(d, u) {
+    u = 'th' + String(u).replace(/[^a-z0-9]/gi, '');
+    var st = d.s || [[0, d.a], [1, d.b]];
+    return '<svg class="thsvg" viewBox="0 0 200 126" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="' + u + '" x1="0" y1="0" x2="1" y2="1">' +
+      st.map(function (q) { return '<stop offset="' + q[0] + '" stop-color="' + q[1] + '"/>'; }).join('') + '</linearGradient></defs><rect width="200" height="126" fill="url(#' + u + ')"/>' + (d.x ? d.x(u) : '') + '</svg>';
+  }
+  var gl = { tab: 'p', q: '', sel: null, acct: null, mine: null };
+  function glAccts() { return listAccts(D); }
+  function openGallery(id) {
+    var l = glAccts();
+    gl.acct = id && l.some(function (a) { return a.id === id; }) ? id : (l[0] && l[0].id); gl.sel = null; gl.tab = 'p'; gl.q = ''; $('glQ').value = '';
+    Array.prototype.forEach.call($('glTabs').children, function (b) { b.classList.toggle('on', b.getAttribute('data-gt') === 'p'); });
+    $('glBack').hidden = false; $('glSheet').hidden = true; glPaint();
+  }
+  function glClose() { $('glBack').hidden = true; }
+  function glUsedBy(id) {
+    return glAccts().filter(function (a) { return a.theme === id && !a.img; }).map(function (a) { return a.name; });
+  }
+  function glPaint() {
+    if ($('glBack').hidden) return;
+    var host = $('glBody'), q = gl.q.trim().toLowerCase(), h = '';
+    if (gl.tab === 'm') {
+      var ph = glAccts().filter(function (a) { return a.img; });
+      h = '<div class="gl-grid">' + ph.map(function (a) { return '<button type="button" class="gl-it" data-gp="' + esc(a.id) + '"><span class="gl-cd"><img alt="" src="' + esc(a.img) + '"></span><b>' + esc(a.name) + '</b><small>Your photo</small></button>'; }).join('') +
+        '<button type="button" class="gl-it" data-gadd="1"><span class="gl-cd gl-add">&#65291;<br>Add your own card photo</span><b>&nbsp;</b></button></div>' +
+        (ph.length ? '' : '<p class="gl-empty">Photos of your own cards show here, so you can reuse them on another account.</p>');
+    } else {
+      var l = TH.filter(function (d) { return !q || (d.n + ' ' + d.t).toLowerCase().indexOf(q) >= 0; });
+      if (gl.tab === 'n') l = l.slice().reverse().slice(0, 6);
+      h = l.length ? '<div class="gl-grid">' + l.map(function (d) {
+        var u = glUsedBy(d.id);
+        return '<button type="button" class="gl-it' + (gl.sel === d.id ? ' sel' : '') + '" data-gi="' + d.id + '"><span class="gl-cd' + (d.lt ? ' lt' : '') + '">' + thSvg(d, 'g' + d.id) + '<i class="ch"></i></span><b>' + esc(d.n) + '</b><small>' + (u.length ? 'Used on: ' + esc(u.join(', ')) : 'Not used yet') + '</small></button>';
+      }).join('') + '</div>' : '<p class="gl-empty">No designs for "' + esc(gl.q) + '". Try blue, flower or dark.</p>';
+    }
+    host.innerHTML = h;
+    glSheetPaint();
+  }
+  function glSheetPaint() {
+    var sh = $('glSheet'), d = thById(gl.sel), l = glAccts();
+    if (!d) { sh.hidden = true; return; }
+    var a = l.filter(function (x) { return x.id === gl.acct; })[0] || l[0];
+    sh.hidden = false;
+    sh.innerHTML = '<div class="gl-shc"><div class="gl-cd big' + (d.lt ? ' lt' : '') + '">' + thSvg(d, 'gs') + '<i class="ch"></i></div>' +
+      '<div class="gl-sht"><b>' + esc(d.n) + '</b><button type="button" class="gl-x" data-gs="x" aria-label="Close">&#10005;</button></div><p class="gl-sub">Pick the account for this design</p>' +
+      '<div class="gl-ac">' + l.map(function (x) { return '<button type="button" data-ga="' + esc(x.id) + '" aria-pressed="' + (x.id === a.id) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' +
+      '<button type="button" class="primary" data-gs="use">Use for ' + esc(a.name) + '</button>' +
+      (a.theme || a.img ? '<button type="button" class="ghost wide" data-gs="auto">Back to automatic colour</button>' : '') + '</div>';
+  }
+  function saveAcctTheme(id, th, keepImg) {
+    var a = acctById(id);
+    if (!a) return Promise.resolve();
+    var o = Object.assign({}, a); delete o.virtual;
+    if (id === 'cash' && o.ord == null) o.ord = 0;
+    if (th) { o.theme = th; delete o.img; delete o.ar; } else { delete o.theme; if (!keepImg) { delete o.img; delete o.ar; } }
+    return put('acct', o);
+  }
+  $('glClose').addEventListener('click', glClose);
+  $('glTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-gt]'); if (!b) return;
+    gl.tab = b.getAttribute('data-gt'); gl.sel = null;
+    Array.prototype.forEach.call($('glTabs').children, function (x) { x.classList.toggle('on', x === b); });
+    glPaint();
+  });
+  $('glQ').addEventListener('input', function () { gl.q = this.value; gl.sel = null; glPaint(); });
+  $('glBody').addEventListener('click', function (e) {
+    var it = e.target.closest('[data-gi]');
+    if (it) { gl.sel = it.getAttribute('data-gi'); glPaint(); return; }
+    if (e.target.closest('[data-gadd]')) { ui.photoFor = gl.acct; $('cardFile').click(); return; }
+    var p = e.target.closest('[data-gp]');
+    if (p) {
+      var src = acctById(p.getAttribute('data-gp')), dst = acctById(gl.acct);
+      if (!src || !dst) return;
+      if (src.id === dst.id) { toast(ui.lang === 'ms' ? 'Gambar itu sudah ada pada ' + dst.name + '.' : 'That photo is already on ' + dst.name + '.'); return; }
+      saveAcctImg(dst.id, { img: src.img, ar: src.ar || 1.586 }).then(function () { toast(ui.lang === 'ms' ? 'Gambar kad dipasang untuk ' + dst.name + '.' : 'Card photo set for ' + dst.name + '.'); });
+    }
+  });
+  $('glSheet').addEventListener('click', function (e) {
+    var a = e.target.closest('[data-ga]');
+    if (a) { gl.acct = a.getAttribute('data-ga'); glSheetPaint(); return; }
+    var g = e.target.closest('[data-gs]'); if (!g) return;
+    var w = g.getAttribute('data-gs'), nm = (acctById(gl.acct) || {}).name || '';
+    if (w === 'x') { gl.sel = null; glPaint(); }
+    else if (w === 'use') { var d = gl.sel; saveAcctTheme(gl.acct, d).then(function () { toast(ui.lang === 'ms' ? 'Rekaan dipasang untuk ' + nm + '.' : 'Design set for ' + nm + '.'); gl.sel = null; glPaint(); }); }
+    else if (w === 'auto') { saveAcctTheme(gl.acct, null).then(function () { toast(ui.lang === 'ms' ? nm + ' balik ke warna automatik.' : nm + ' is back to automatic colour.'); glPaint(); }); }
+  });
+  $('glBack').addEventListener('click', function (e) { if (e.target === $('glBack')) glClose(); });
+
+  // ---------- DuitNow QR on the back of an account card ----------
+  var QRIC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg>';
+  function qrBack(a, holder) {
+    if (!a.qr) return '';
+    return '<span class="dbk-bk"><span class="bkt">DuitNow QR</span><span class="bkh">tap to flip back</span>' +
+      '<span class="bkq"><img alt="DuitNow QR for ' + esc(a.name) + '" src="' + esc(a.qr) + '"></span>' +
+      '<span class="bkw">' + esc(holder) + '<small>' + esc(a.name) + ' &middot; DuitNow</small></span>' +
+      '<span class="bka"><span role="button" tabindex="0" data-qshare="' + esc(a.id) + '">Share</span><span role="button" tabindex="0" data-qchg="' + esc(a.id) + '">Change</span><span role="button" tabindex="0" data-qdel="' + esc(a.id) + '">Remove</span><span role="button" tabindex="0" data-qopen="' + esc(a.id) + '">Use</span></span></span>';
+  }
+  function acctById(id) { return listAccts(D).filter(function (x) { return x.id === id; })[0]; }
+  function flipCard(btn, on) {
+    if (!btn || btn._fl) return;
+    btn._fl = true;
+    var base = btn.style.transform || '';
+    var f1 = [{ transform: base + ' perspective(900px) rotateY(0deg)' }, { transform: base + ' perspective(900px) rotateY(90deg)' }];
+    var f2 = [{ transform: base + ' perspective(900px) rotateY(-90deg)' }, { transform: base + ' perspective(900px) rotateY(0deg)' }];
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function done() { btn.classList.toggle('flip', on); btn._fl = false; }
+    if (!btn.animate || reduce) { done(); return; }
+    var a1 = btn.animate(f1, { duration: 170, easing: 'ease-in' });
+    a1.onfinish = function () {
+      btn.classList.toggle('flip', on);
+      var a2 = btn.animate(f2, { duration: 190, easing: 'ease-out' });
+      a2.onfinish = function () { btn._fl = false; };
+    };
+  }
+  function shrinkQr(file) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var side = Math.min(im.width, im.height), W = Math.min(560, side);
+        var c = document.createElement('canvas'); c.width = W; c.height = W;
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, W);
+        // keep the whole picture, centred and uncropped
+        var k = Math.min(W / im.width, W / im.height), dw = im.width * k, dh = im.height * k;
+        x.imageSmoothingQuality = 'high';
+        x.drawImage(im, (W - dw) / 2, (W - dh) / 2, dw, dh);
+        URL.revokeObjectURL(u);
+        var out = c.toDataURL('image/png');
+        if (out.length > 160000) out = c.toDataURL('image/jpeg', 0.9);
+        res(out);
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('bad image')); };
+      im.src = u;
+    });
+  }
+  function saveAcctQr(id, qr) {
+    var a = acctById(id);
+    if (!a) return Promise.resolve();
+    var o = Object.assign({}, a); delete o.virtual;
+    if (id === 'cash' && o.ord == null) o.ord = 0;
+    if (qr) o.qr = qr; else delete o.qr;
+    return put('acct', o);
+  }
+  var QR_LOOKS = [['card', 'Card'], ['plain', 'White'], ['dark', 'Dark'], ['sea', 'Sea']];
+  function qrCanvas(a, look, cb) {
+    var W = 720, H = 1000, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d'), st = KIND_STYLE[a.kind] || KIND_STYLE.cash, h = st[0];
+    var g = x.createLinearGradient(0, 0, W, H), fg = '#fff';
+    if (look === 'plain') { g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#eef2f8'); fg = '#0b1a39'; }
+    else if (look === 'dark') { g.addColorStop(0, '#1c1c22'); g.addColorStop(1, '#050507'); }
+    else if (look === 'sea') { g.addColorStop(0, '#14a79c'); g.addColorStop(1, '#06303a'); }
+    else { g.addColorStop(0, 'hsl(' + h + ',70%,42%)'); g.addColorStop(1, 'hsl(' + (h + 28) + ',72%,20%)'); }
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    var holder = ((D.settings && D.settings.name) || '').trim() || 'Kira+';
+    function draw(im) {
+      x.fillStyle = fg; x.textAlign = 'center';
+      x.font = '800 44px system-ui,sans-serif'; x.fillText(a.name, W / 2, 96);
+      var q = 520, qx = (W - q) / 2, qy = 170, r = 36;
+      x.fillStyle = '#fff'; x.beginPath();
+      if (x.roundRect) x.roundRect(qx - 28, qy - 28, q + 56, q + 56, r); else x.rect(qx - 28, qy - 28, q + 56, q + 56);
+      x.fill();
+      x.drawImage(im, qx, qy, q, q);
+      x.fillStyle = fg; x.font = '700 52px system-ui,sans-serif'; x.fillText(holder, W / 2, 850);
+      x.globalAlpha = .75; x.font = '500 28px system-ui,sans-serif'; x.fillText('DuitNow QR', W / 2, 900); x.globalAlpha = 1;
+      cb(c);
+    }
+    var im = new Image(); im.onload = function () { draw(im); }; im.src = a.qr;
+  }
+  var qrSel = { id: null, look: 'card' };
+  function openQrShare(id) {
+    var a = acctById(id); if (!a || !a.qr) return;
+    qrSel = { id: id, look: 'card' };
+    $('qrLooks').innerHTML = QR_LOOKS.map(function (l) { return '<button type="button" data-look="' + l[0] + '" aria-pressed="' + (l[0] === 'card') + '">' + l[1] + '</button>'; }).join('');
+    $('qrBack').hidden = false; paintQrShare();
+  }
+  function paintQrShare() {
+    var a = acctById(qrSel.id); if (!a) return;
+    Array.prototype.forEach.call($('qrLooks').children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-look') === qrSel.look)); });
+    qrCanvas(a, qrSel.look, function (c) { $('qrPrev').src = c.toDataURL('image/jpeg', 0.9); });
+  }
+  function qrOut(save) {
+    var a = acctById(qrSel.id); if (!a) return;
+    qrCanvas(a, qrSel.look, function (c) {
+      c.toBlob(function (bl) {
+        var f = new File([bl], 'duitnow-qr-' + a.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.png', { type: 'image/png' });
+        if (!save && navigator.canShare && navigator.canShare({ files: [f] })) {
+          navigator.share({ files: [f], title: 'DuitNow QR' }).catch(function () {});
+        } else {
+          var u = URL.createObjectURL(bl), l = document.createElement('a'); l.href = u; l.download = f.name; document.body.appendChild(l); l.click(); l.remove();
+          setTimeout(function () { URL.revokeObjectURL(u); }, 4000); toast(save ? 'QR image saved.' : 'Sharing is not available here, so the image was saved instead.');
+        }
+      }, 'image/png');
+    });
+  }
+  var qrPick = null;
+  function pickQr(id) { qrPick = id; $('qrFile').click(); }
+  $('qrFile').addEventListener('change', async function () {
+    var f = this.files && this.files[0], id = qrPick; this.value = '';
+    if (!f || !id) return;
+    try { var d = await shrinkQr(f); ui.qrFlip = id; await saveAcctQr(id, d); toast('DuitNow QR saved.'); }
+    catch (err) { toast('Could not read that picture. Try a screenshot of your QR.'); }
+  });
+  $('qrClose').addEventListener('click', function () { $('qrBack').hidden = true; });
+  $('qrBack').addEventListener('click', function (e) { if (e.target === $('qrBack')) $('qrBack').hidden = true; });
+  $('qrLooks').addEventListener('click', function (e) { var b = e.target.closest('[data-look]'); if (b) { qrSel.look = b.getAttribute('data-look'); paintQrShare(); } });
+  $('qrShare').addEventListener('click', function () { qrOut(false); });
+  $('qrSave').addEventListener('click', function () { qrOut(true); });
+
   function initStack(box, dots) {
     var cs = Array.prototype.slice.call(box.children), n = cs.length;
     var idx = Math.min(Math.max(ui.accIdx || 0, 0), n - 1);
@@ -3592,8 +3903,25 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     if (tg) { var k = tg.getAttribute('data-dtog'); ui.dClosed[k] = !ui.dClosed[k]; try { localStorage.setItem('kira.dclosed', JSON.stringify(ui.dClosed)); } catch (x) {} renderDash(); return; }
     var dm = e.target.closest('[data-dm]');
     if (dm) { $(dm.getAttribute('data-dm') === '-1' ? 'prev' : 'next').click(); return; }
+    var qa = e.target.closest('[data-qshare],[data-qchg],[data-qdel],[data-qopen],[data-qr]');
+    if (qa) {
+      e.stopPropagation();
+      var card = qa.closest('.dbk'), qid = card && card.getAttribute('data-acc'), acq = qid && acctById(qid);
+      if (!acq) return;
+      if (qa.hasAttribute('data-qshare')) openQrShare(qid);
+      else if (qa.hasAttribute('data-qchg')) pickQr(qid);
+      else if (qa.hasAttribute('data-qopen')) openDq(qid);
+      else if (qa.hasAttribute('data-qdel')) { if (ui.qrDel === qid) { ui.qrDel = null; ui.qrFlip = null; saveAcctQr(qid, null).then(function () { toast('DuitNow QR removed.'); }); } else { ui.qrDel = qid; qa.textContent = 'Sure?'; setTimeout(function () { ui.qrDel = null; if (qa.isConnected) qa.textContent = 'Remove'; }, 3000); } }
+      else if (acq.qr) { ui.qrFlip = qid; flipCard(card, true); }
+      else pickQr(qid);
+      return;
+    }
     var ac = e.target.closest('[data-acc]');
-    if (ac) { openDq(ac.getAttribute('data-acc')); return; }
+    if (ac) {
+      var aid = ac.getAttribute('data-acc'), aa = acctById(aid);
+      if (aa && aa.qr) { var on = !ac.classList.contains('flip'); ui.qrFlip = on ? aid : null; flipCard(ac, on); return; }
+      openDq(aid); return;
+    }
     var b = e.target.closest('[data-d]');
     if (!b) return;
     var w = b.getAttribute('data-d');
@@ -3745,7 +4073,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
         '<section class="dc"><h2 class="dh2">Account summary</h2><div class="pfsum"><div><span>Total balance</span><b class="num">' + esc(bal(tb.v)) + '</b></div><div><span>Accounts</span><b>' + accN + '</b></div><div><span>Goals</span><b>' + goalsN + '</b></div><div><span>Fixed bills</span><b>' + fixedN + '</b></div></div></section>' +
         '<section class="dc motto"><b>Small steps, steady savings.</b><span>Every ringgit you track is a ringgit you control.</span></section>' +
         '<div class="pftiles">' + ptile('plan', 'Plan', 'Bills & budget', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>') + ptile('acc', 'Accounts', 'Balances & cards', '<path d="M3 7a2 2 0 0 1 2-2h14v4"/><path d="M3 7v11a2 2 0 0 0 2 2h16V9H5a2 2 0 0 1-2-2z"/><circle cx="17" cy="14.5" r="1"/>') + ptile('goals', 'Goals', 'Savings', '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>') + ptile('jar', 'Jar', 'Daily coins', '<path d="M7 3h10v3H7z"/><path d="M6 6h12v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M10 13h4"/>') + '</div>' +
-        '<section class="dc pf"><h2 class="dh2">Settings</h2><div class="pf-list">' + prow('ask', 'Ask Kira+', 'AI helper, reads your data only') + prow('set', 'My profile', 'Name, photo, hide amounts') + prow('theme', 'Theme and colours', 'Navy, dark mode, accents') + prow('lang', 'Language', ui.lang === 'ms' ? 'Bahasa Melayu' : 'English') + prow('bk', 'Backup and sync') + prow('rs', 'Restore backup') + prow('ex', 'Export transactions (CSV)') + prow('im', 'Import transactions (CSV)') + prow('help', 'Help and support') + prow('about', 'About the app', 'Kira+ 2.0') + '</div></section>' +
+        '<section class="dc pf"><h2 class="dh2">Settings</h2><div class="pf-list">' + prow('gal', 'Card gallery', 'Looks for your account cards') + prow('ask', 'Ask Kira+', 'AI helper, reads your data only') + prow('set', 'My profile', 'Name, photo, hide amounts') + prow('theme', 'Theme and colours', 'Navy, dark mode, accents') + prow('lang', 'Language', ui.lang === 'ms' ? 'Bahasa Melayu' : 'English') + prow('bk', 'Backup and sync') + prow('rs', 'Restore backup') + prow('ex', 'Export transactions (CSV)') + prow('im', 'Import transactions (CSV)') + prow('help', 'Help and support') + prow('about', 'About the app', 'Kira+ 2.0') + '</div></section>' +
         (window.kiraSignOut ? '<button type="button" class="ghost wide" data-p="out">Log out</button>' : '');
     }
     var f = document.activeElement && document.activeElement.id === 'pfName';
@@ -3763,6 +4091,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     else if (w === 'plan' || w === 'acc' || w === 'goals' || w === 'jar') go('me', w);
     else if (w === 'theme') { try { window.scrollTo(0, 0); } catch (x) {} $('themeBtn').click(); }
     else if (w === 'lang') go('me', 'set');
+    else if (w === 'gal') openGallery();
     else if (w === 'ask') openAsk();
     else if (w === 'bk') $('bkBtn').click();
     else if (w === 'rs') $('rsBtn').click();
@@ -4507,13 +4836,14 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     var cardsEl = $('acctList');
     cardsEl.className = 'cards' + (ui.cardMode === 'stack' ? ' v' : '');
     $('cardMode').textContent = ui.cardMode === 'stack' ? 'Stack' : 'Swipe';
-    var IC = { cam: '<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/>', undo: '<path d="M5 12a7 7 0 1 1 2 5"/><path d="M5 18v-5h5"/>' };
+    var IC = { pal: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3 9 9 0 0 0-8-11z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>', cam: '<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/>', undo: '<path d="M5 12a7 7 0 1 1 2 5"/><path d="M5 18v-5h5"/>' };
     var ico = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     cardsEl.innerHTML = cb.list.map(function (a) {
       var b = cb.by[a.id], armed = ui.armed === 'acct:' + a.id, st = KIND_STYLE[a.kind] || KIND_STYLE.cash;
       var neg = b.set && b.bal < 0, id = esc(a.id), ar = a.ar > 0.5 && a.ar < 3 ? a.ar : 1.586;
       var fix = '<button type="button" data-afix="' + id + '">' + (b.set ? 'Fix balance' : 'Set balance') + '</button>';
       var tools = a.ex ? '' : '<div class="cic">' +
+        '<button type="button" data-atheme="' + id + '" aria-label="Card gallery" title="Card gallery">' + ico(IC.pal) + '</button>' +
         '<button type="button" data-aphoto="' + id + '" aria-label="' + (a.img ? 'Change card photo' : 'Add card photo') + '" title="' + (a.img ? 'Change card photo' : 'Add card photo') + '">' + ico(IC.cam) + '</button>' +
         (a.img ? '<button type="button" data-aresetimg="' + id + '" aria-label="Remove card photo" title="Remove card photo">' + ico(IC.undo) + '</button>' : '') +
         (a.id === 'cash' ? '' : '<button type="button" class="' + (armed ? 'armed' : '') + '" data-adel="' + id + '" aria-label="' + (armed ? 'Confirm remove account' : 'Remove account') + '">' + (armed ? 'Remove?' : '✕') + '</button>') + '</div>';
@@ -4522,7 +4852,8 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
           '<div class="acap"><b>' + esc(a.name) + '</b><div class="r"><span class="num' + (neg ? ' neg' : '') + '">' + (b.set ? bal(b.bal) : '—') + '</span>' +
           (a.ex ? '' : '<button type="button" class="mini" data-afix="' + id + '">' + (b.set ? 'Fix balance' : 'Set balance') + '</button>') + '</div></div></div>';
       }
-      return '<div class="aslide"><article class="acard" style="--h:' + st[0] + ';--ar:' + ar + '">' +
+      var th = thById(a.theme);
+      return '<div class="aslide"><article class="acard' + (th ? ' hasth' + (th.lt ? ' lt' : '') : '') + '" style="--h:' + st[0] + ';--ar:' + ar + '">' + (th ? thSvg(th, 'p' + a.id) : '') +
         '<div class="ctop"><span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[st[1]] + '</svg></span>' +
         '<div style="min-width:0"><div class="cname">' + esc(a.name) + '</div><div class="csub">' + (b.set ? 'Counting from ' + esc(dayLabel(a.asOf)) : 'Balance not set yet') + '</div></div></div>' +
         '<div><div class="cbal num' + (neg ? ' neg' : '') + '">' + (b.set ? bal(b.bal) : '—') + '</div>' +
@@ -4607,7 +4938,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     if (!a) return Promise.resolve();
     var o = Object.assign({}, a); delete o.virtual;
     if (id === 'cash' && o.ord == null) o.ord = 0;
-    if (img) { o.img = img.img; o.ar = img.ar; } else { delete o.img; delete o.ar; }
+    if (img) { o.img = img.img; o.ar = img.ar; delete o.theme; } else { delete o.img; delete o.ar; }
     return put('acct', o);
   }
   $('cardFile').addEventListener('change', async function () {
@@ -4620,6 +4951,8 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     } catch (err) { toast('Could not use that photo. Try a JPG or PNG.'); }
   });
   $('viewV3').addEventListener('click', function (e) {
+    var gt = e.target.closest('[data-atheme]');
+    if (gt) { openGallery(gt.getAttribute('data-atheme')); return; }
     var ph = e.target.closest('[data-aphoto]');
     if (ph) { ui.photoFor = ph.getAttribute('data-aphoto'); $('cardFile').click(); return; }
     var rs = e.target.closest('[data-aresetimg]');
@@ -4992,7 +5325,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     'Plan — monthly budget': 'Pelan — bajet bulanan', 'Accounts — money in hand': 'Akaun — wang di tangan', 'Jar — coin jar': 'Tabung — tabung syiling', 'Transactions — daily tracker': 'Transaksi — penjejak harian', 
     'Account': 'Akaun', 'Bank account': 'Akaun bank', 'Bank account (RM)': 'Akaun bank (RM)', 'Cash in hand (RM)': 'Tunai di tangan (RM)', 'E-wallet (RM)': 'E-dompet (RM)', 'Save balances': 'Simpan baki', 'Match balance': 'Padankan baki', 'Real balance (RM)': 'Baki sebenar (RM)', 'Balance now (RM)': 'Baki sekarang (RM)', 'Move money': 'Pindah wang', 'Use money': 'Guna wang', 'Spend': 'Belanja', 'Receive': 'Terima', 'From': 'Dari', 'To': 'Ke', 'Manage accounts': 'Urus akaun', 'Available balance': 'Baki tersedia', 'Not assigned': 'Belum diperuntukkan',
     'Goal': 'Matlamat', 'New goal': 'Matlamat baharu', 'Create goal': 'Cipta matlamat', 'Target (RM)': 'Sasaran (RM)', 'Saved': 'Disimpan', 'Put in jar': 'Masuk tabung', 'Take out': 'Keluarkan', 'Coins': 'Syiling', 'How many coins': 'Berapa syiling', 'History': 'Sejarah', 'In your jar': 'Dalam tabung anda', 'Jar goal (RM)': 'Sasaran tabung (RM)', 'Put in or take out': 'Masuk atau keluar',
-    'net this month': 'bersih bulan ni', 'Plan': 'Pelan', 'Jar': 'Tabung', 'Savings': 'Simpanan', 'Bills & budget': 'Bil & bajet', 'Accounts': 'Akaun', 'Balances & cards': 'Baki & kad', 'Save for a target': 'Simpan untuk sasaran', 'Daily coins': 'Syiling harian', 'Spend': 'Belanja', 'Earn': 'Masuk', 'Get started': 'Mulakan', 'Overspending': 'Belanja berlebihan', 'Finances healthy': 'Kewangan sihat', 'Watch spending': 'Jaga belanja', 'Pay': 'Bayar', 'Receive': 'Terima', 'Limit': 'Had', 'Save': 'Simpan', 'Pay now': 'Bayar segera', 'On track': 'Dalam kawalan', 'Watch closely': 'Perlu jaga', 'Over budget': 'Melebihi bajet', 'used': 'digunakan', 'Pay by': 'Bayar sebelum', 'Fixed bills': 'Bil tetap', 'Overdue': 'Lewat', 'Due today': 'Hari ini', 'left to pay': 'belum dibayar', 'a month in total': 'sebulan keseluruhan', 'Manage fixed bills': 'Urus bil tetap', 'To pay': 'Perlu dibayar', 'paid': 'dibayar', 'Budget': 'Bajet', 'Over budget': 'Melebihi bajet', 'Near the limit': 'Hampir had', 'On track': 'Ikut landasan', 'used': 'digunakan', 'of': 'daripada', 'left': 'berbaki', 'over': 'lebih', 'Saved': 'Disimpan', 'Overspent': 'Terlebih belanja', 'this month': 'bulan ini', 'Savings rate': 'Kadar simpanan', 'This month': 'Bulan ini', 'Last month': 'Bulan lepas', 'In': 'Masuk', 'Out': 'Keluar', 'Good morning,': 'Selamat pagi,', 'Good afternoon,': 'Selamat tengah hari,', 'Good evening,': 'Selamat petang,', 'Good night,': 'Selamat malam,', 'Friend': 'Kawan', 'Ask Kira+': 'Tanya Kira+', 'AI helper, reads your data only': 'Pembantu AI, baca data sahaja', 'Save towards a target': 'Simpan untuk sasaran', 'Navy': 'Navy', 'Sea': 'Laut', 'Paddy': 'Sawah', 'Scene time': 'Waktu latar', 'Morning': 'Pagi', 'Noon': 'Siang', 'Evening': 'Petang', 'Night': 'Malam',
+    'net this month': 'bersih bulan ni', 'Plan': 'Pelan', 'Jar': 'Tabung', 'Savings': 'Simpanan', 'Bills & budget': 'Bil & bajet', 'Accounts': 'Akaun', 'Balances & cards': 'Baki & kad', 'Save for a target': 'Simpan untuk sasaran', 'Daily coins': 'Syiling harian', 'Spend': 'Belanja', 'Earn': 'Masuk', 'Get started': 'Mulakan', 'Overspending': 'Belanja berlebihan', 'Finances healthy': 'Kewangan sihat', 'Watch spending': 'Jaga belanja', 'Pay': 'Bayar', 'Receive': 'Terima', 'Limit': 'Had', 'Save': 'Simpan', 'Pay now': 'Bayar segera', 'On track': 'Dalam kawalan', 'Watch closely': 'Perlu jaga', 'Over budget': 'Melebihi bajet', 'used': 'digunakan', 'Share your QR': 'Kongsi QR kau', 'Pick a look, then send it as a picture.': 'Pilih rupa, lepas tu hantar sebagai gambar.', 'Share picture': 'Kongsi gambar', 'Save to device': 'Simpan ke peranti', 'Card': 'Kad', 'White': 'Putih', 'Dark': 'Gelap', 'Sea': 'Laut', 'Share': 'Kongsi', 'Change': 'Tukar', 'Remove': 'Buang', 'Use': 'Guna', 'Sure?': 'Pasti?', 'tap to flip back': 'ketuk untuk balik', 'DuitNow QR saved.': 'DuitNow QR disimpan.', 'DuitNow QR removed.': 'DuitNow QR dibuang.', 'QR image saved.': 'Gambar QR disimpan.', 'Sharing is not available here, so the image was saved instead.': 'Kongsi tak tersedia di sini, jadi gambar disimpan.', 'Could not read that picture. Try a screenshot of your QR.': 'Gambar tak boleh dibaca. Cuba tangkap layar QR kau.', 'Show DuitNow QR': 'Tunjuk DuitNow QR', 'Add DuitNow QR': 'Tambah DuitNow QR', 'Card gallery': 'Galeri kad', 'Looks for your account cards': 'Rupa untuk kad akaun kau', 'Picks': 'Pilihan', 'My cards': 'Kad aku', 'Close': 'Tutup', 'Search designs, like blue or flower': 'Cari rekaan, cth biru atau bunga', 'Ocean waves': 'Ombak laut', 'Hibiscus': 'Bunga raya', 'City night': 'Malam bandar', 'Holographic': 'Holografik', 'Black gold': 'Emas hitam', 'Sunset': 'Matahari terbenam', 'Forest': 'Hutan', 'Clouds': 'Awan', 'Used on: ': 'Dipakai: ', 'Not used yet': 'Belum dipakai', 'Your photo': 'Gambar kau', 'Add your own card photo': 'Tambah gambar kad sendiri', 'Photos of your own cards show here, so you can reuse them on another account.': 'Gambar kad kau sendiri keluar di sini, supaya boleh guna semula untuk akaun lain.', 'Pick the account for this design': 'Pilih akaun untuk rekaan ini', 'Back to automatic colour': 'Balik ke warna automatik', 'Try blue, flower or dark.': 'Cuba biru, bunga atau gelap.', 'New': 'Baru', 'Pay by': 'Bayar sebelum', 'Fixed bills': 'Bil tetap', 'Overdue': 'Lewat', 'Due today': 'Hari ini', 'left to pay': 'belum dibayar', 'a month in total': 'sebulan keseluruhan', 'Manage fixed bills': 'Urus bil tetap', 'To pay': 'Perlu dibayar', 'paid': 'dibayar', 'Budget': 'Bajet', 'Over budget': 'Melebihi bajet', 'Near the limit': 'Hampir had', 'On track': 'Ikut landasan', 'used': 'digunakan', 'of': 'daripada', 'left': 'berbaki', 'over': 'lebih', 'Saved': 'Disimpan', 'Overspent': 'Terlebih belanja', 'this month': 'bulan ini', 'Savings rate': 'Kadar simpanan', 'This month': 'Bulan ini', 'Last month': 'Bulan lepas', 'In': 'Masuk', 'Out': 'Keluar', 'Good morning,': 'Selamat pagi,', 'Good afternoon,': 'Selamat tengah hari,', 'Good evening,': 'Selamat petang,', 'Good night,': 'Selamat malam,', 'Friend': 'Kawan', 'Ask Kira+': 'Tanya Kira+', 'AI helper, reads your data only': 'Pembantu AI, baca data sahaja', 'Save towards a target': 'Simpan untuk sasaran', 'Navy': 'Navy', 'Sea': 'Laut', 'Paddy': 'Sawah', 'Scene time': 'Waktu latar', 'Morning': 'Pagi', 'Noon': 'Siang', 'Evening': 'Petang', 'Night': 'Malam',
     'Cancel ': 'Batal', 'Appearance': 'Paparan', 'Light': 'Cerah', 'Dark': 'Gelap', 'Auto': 'Auto', 'Accent color': 'Warna aksen', 'Background': 'Latar belakang', 'Default': 'Lalai', 'Blue': 'Biru', 'Teal': 'Teal', 'Green': 'Hijau', 'Violet': 'Ungu', 'Rose': 'Ros', 'Orange': 'Oren', 'Midnight': 'Tengah malam', 'Forest': 'Hutan', 'Sand': 'Pasir', 'Aurora': 'Aurora', 'Ocean': 'Lautan', 'Nebula': 'Nebula', 'Sunset': 'Senja', 'Emerald': 'Zamrud', 'Wine': 'Wain', 'Gold': 'Emas', 'Graphite': 'Grafit',
     'Previous month': 'Bulan sebelum', 'Next month': 'Bulan seterusnya', 'Theme and colors': 'Tema dan warna', 'Change photo': 'Tukar gambar', 'Edit profile': 'Edit profil', 'Notifications': 'Notifikasi', 'Hide amounts': 'Sorok jumlah', 'Show amounts': 'Papar jumlah', 'Optional': 'Pilihan', 'Filter': 'Tapis', 'Period': 'Tempoh', 'Chart type': 'Jenis carta', 'Spending chart': 'Carta perbelanjaan',
     'Biggest category: Housing.': 'Kategori terbesar: Perumahan.', 'Great work.': 'Syabas.', 'Good to know': 'Perlu tahu', 'Last added': 'Terakhir ditambah', 'Next bill': 'Bil seterusnya', 'Bills due': 'Bil perlu dibayar', 'Usage': 'Penggunaan', 'Where it went': 'Ke mana ia pergi', 'Where your income goes': 'Ke mana pendapatan anda pergi', 'Income and spending': 'Pendapatan dan perbelanjaan', 'Recent activity': 'Aktiviti terkini',
