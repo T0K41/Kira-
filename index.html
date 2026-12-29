@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>try{if(!localStorage.getItem('kira.mini')){var t={};try{t=JSON.parse(localStorage.getItem('kira.theme'))||{}}catch(e){}t.mode='light';t.bg='default';t.accent='slate';localStorage.setItem('kira.theme',JSON.stringify(t));localStorage.setItem('kira.mini','1')}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kira+</title>
@@ -1288,6 +1288,53 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .gl-ac button{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:12px;padding:9px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .gl-ac button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,transparent)}
 .gl-shc .primary,.gl-shc .wide{width:100%;margin-top:8px}
+
+/* minimalis */
+html[data-theme="light"][data-bg="default"]:root:root{--bg:#F5F5F6;--surface:#fff;--fg:#111;--muted:#77777D;--line:#EDEDEF;--accent:#111;--accent-bg:#EFEFF1;--accent-fg:#fff;--glass:#fff}
+html[data-theme="light"][data-bg="default"] body{background:#F5F5F6!important;color:#111}
+html[data-theme="light"][data-bg="default"] body .dc,html[data-theme="light"][data-bg="default"] body .panel,html[data-theme="light"][data-bg="default"] body .list,html[data-theme="light"][data-bg="default"] body .pft,html[data-theme="light"][data-bg="default"] body .v4hero,html[data-theme="light"][data-bg="default"] body .qa button,html[data-theme="light"][data-bg="default"] body .remp{background:#fff!important;color:#111!important;border:0!important;box-shadow:0 1px 3px rgba(0,0,0,.04)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:20px}
+html[data-theme="light"][data-bg="default"] body #d_acc{background:none!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+html[data-theme="light"][data-bg="default"] body .nhero{background:none!important;box-shadow:none!important;color:#111!important;padding-left:0!important;padding-right:0!important}
+html[data-theme="light"][data-bg="default"] body .nhero :is(.nh-top,.nh-top *){color:#111!important}
+html[data-theme="light"][data-bg="default"] body .v4hero :is(span,p,div,b,small,button){color:#111!important}
+html[data-theme="light"][data-bg="default"] body .v4hero .mpill,html[data-theme="light"][data-bg="default"] body .v4io>*,html[data-theme="light"][data-bg="default"] body .aichip,html[data-theme="light"][data-bg="default"] body .nhero .nh-top button{background:#F1F1F3!important;border:0!important;box-shadow:none!important}
+html[data-theme="light"][data-bg="default"] body .v4tr span,html[data-theme="light"][data-bg="default"] body .v4r1>span{color:#77777D!important}
+html[data-theme="light"][data-bg="default"] body :is(.qa .qc2,.pft .pfi,.v4io i,.remp i,.remp>span:first-child){background:#F1F1F3!important;color:#111!important;box-shadow:none!important;border:0!important}
+html[data-theme="light"][data-bg="default"] body .qa small{color:#77777D}
+html[data-theme="light"][data-bg="default"] body .remp [class*=pay],html[data-theme="light"][data-bg="default"] body .remp button:last-child{background:#111!important;color:#fff!important;box-shadow:none!important}
+html[data-theme="light"][data-bg="default"] body .bnav{background:#fff!important;border:0!important;border-top:1px solid #EDEDEF!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:4px 0 env(safe-area-inset-bottom,0px)!important}
+html[data-theme="light"][data-bg="default"] body .bnav-in{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html[data-theme="light"][data-bg="default"] body .bnav .bt,html[data-theme="light"][data-bg="default"] body .bnav .bt *{color:#9A9AA0!important;background:none!important}
+html[data-theme="light"][data-bg="default"] body .bnav .bt[aria-current],html[data-theme="light"][data-bg="default"] body .bnav .bt[aria-current] *{color:#111!important}
+html[data-theme="light"][data-bg="default"] body .bnav-in>button:not(.bt),html[data-theme="light"][data-bg="default"] body .bnav-in>button:not(.bt) *:not(svg):not(path){background:#111!important;color:#fff!important;box-shadow:none!important;border-color:#fff!important}
+html[data-theme="light"][data-bg="default"]:root body :is(.qa button .qc2,.qa button:nth-child(n) .qc2,.pftiles .pft:nth-child(n) .pfi){background:#F1F1F3!important;color:#111!important;box-shadow:none!important}
+html[data-theme="light"][data-bg="default"]:root body :is(.seg4,.sub,.subnav,.seg2,.an-top) button:is([aria-selected=true],[aria-pressed=true],[aria-current],.on,.active){background:#111!important;color:#fff!important;box-shadow:none!important}
+html[data-theme="light"][data-bg="default"]:root body :is(.aichip,.aichip *,.nhero .nh-top button){background-color:#fff!important;background-image:none!important;color:#111!important;border-color:#EDEDEF!important}
+html[data-theme="light"][data-bg="default"]:root body .qa button>:first-child,html[data-theme="light"][data-bg="default"]:root body .qa button>:first-child::before{background:#F1F1F3!important;color:#111!important;box-shadow:none!important;filter:none!important}
+html[data-theme="light"][data-bg="default"]:root body .qa button>:first-child svg{color:#111!important;stroke:#111!important}
+html[data-theme="light"][data-bg="default"]:root body .v4qt button :is(i,span,em):has(svg){background:#F1F1F3!important;color:#111!important;box-shadow:none!important}
+html[data-theme="light"][data-bg="default"]:root body .v4qt button svg{color:#111!important;stroke:#111!important}
+html[data-theme="light"][data-bg="default"]:root body .v4qt button{background:#fff!important;border:0!important;box-shadow:none!important}
+html[data-theme="light"][data-bg="default"]:root body .v4tr :is(b,em,span:first-child){color:#157A4E!important;opacity:1}
+html[data-theme="light"][data-bg="default"]:root body,html[data-theme="light"][data-bg="default"]:root body .stage,html:root:root #viewD,html[data-theme="light"][data-bg="default"]:root body::before{background-image:none!important}
+html[data-theme="light"][data-bg="default"]:root body .pfcard~.dc:not(.pf):not(.pft){display:none}
+html body .chips{flex-wrap:nowrap;gap:6px;overflow:visible}
+html body .chips button{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap;font-size:12.5px}
+*:has(>.an-side){flex-wrap:wrap}
+html body .an-side{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:space-between;align-items:center!important;gap:8px;width:100%;min-width:0}
+html body .an-bud{white-space:normal;max-width:100%}
+html[data-theme="light"][data-bg="default"] body .dc.pf{padding:6px 14px}
+html[data-theme="light"][data-bg="default"] body .pf-list{gap:0;display:flex;flex-direction:column}
+html[data-theme="light"][data-bg="default"]:root body .pf-list .pf-row{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0;padding:14px 2px;color:#111!important}
+html[data-theme="light"][data-bg="default"]:root body .pf-list .pf-row+.pf-row{border-top:1px solid #EDEDEF!important}
+html[data-theme="light"][data-bg="default"]:root body .pf-list .pf-row b{color:#111!important;font-weight:600}
+html[data-theme="light"][data-bg="default"]:root body .pf-list .pf-row small{color:#77777D!important}
+.dbk-bk.noqr{gap:10px;justify-content:center}
+.dbk-bk.noqr .stripe{position:absolute;left:0;right:0;top:14%;height:18%;background:rgba(0,0,0,.6)}
+.dbk-bk.noqr .bkw{margin-top:30px}.dbk-bk.noqr .bkw small{display:block}
+.dbk-bk.noqr .bka{display:flex;gap:8px}
+.dbk-bk.noqr .bka>span{display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:99px;background:#fff;color:#111;font-size:13px;font-weight:700}
+.dbk-bk.noqr .bkh{top:auto;bottom:8px}
 </style>
 </head><body>
 <div class="stage" id="kStage" data-scene="laut" data-time="petang" aria-hidden="true">
@@ -3539,10 +3586,10 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
         var kl = a.kind === 'ewallet' ? 'E-wallet' : a.kind === 'bank' ? 'Bank' : a.kind === 'savings' ? 'Savings' : 'Cash';
         var holder = ((D.settings && D.settings.name) || '').trim() || 'Kira+';
         var th = !a.img && thById(a.theme);
-        return '<button type="button" class="dbk' + (a.img ? ' hasimg' : '') + (th ? ' hasth' + (th.lt ? ' lt' : '') : '') + (a.qr && ui.qrFlip === a.id ? ' flip' : '') + '" data-acc="' + esc(a.id) + '" style="--h:' + st[0] + '" aria-label="' + esc(a.name) + '">' +
+        return '<button type="button" class="dbk' + (a.img ? ' hasimg' : '') + (th ? ' hasth' + (th.lt ? ' lt' : '') : '') + (ui.qrFlip === a.id ? ' flip' : '') + '" data-acc="' + esc(a.id) + '" style="--h:' + st[0] + '" aria-label="' + esc(a.name) + '">' +
           (a.img ? '<img class="bgimg" alt="" src="' + esc(a.img) + '"><span class="scrim"></span>' : th ? thSvg(th, 'd' + a.id) : '') +
           '<span class="dbk-t"><span class="dbk-n"><b>' + esc(a.name) + '</b><small>' + kl + '</small></span>' +
-          '<span class="qrb" role="button" tabindex="0" data-qr="' + esc(a.id) + '" aria-label="' + (a.qr ? 'Show DuitNow QR' : 'Add DuitNow QR') + '">' + QRIC + '</span></span>' +
+          '</span>' +
           '<span class="dbk-m"><i class="emv"></i><span class="dbk-flow"><span><em>&#8595;</em> <u>In</u><b class="num">' + esc(bal(inA[a.id] || 0)) + '</b></span><span><em>&#8593;</em> <u>Out</u><b class="num">' + esc(bal(outA[a.id] || 0)) + '</b></span></span></span>' +
           '<span class="bigbal num">' + esc(bal(b.bal)) + '</span>' +
           '<span class="dbk-b"><span class="holder">' + esc(holder) + '</span><span class="net" aria-hidden="true"><i></i><i></i></span></span>' +
@@ -3692,7 +3739,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   // ---------- DuitNow QR on the back of an account card ----------
   var QRIC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg>';
   function qrBack(a, holder) {
-    if (!a.qr) return '';
+    if (!a.qr) return '<span class="dbk-bk noqr"><span class="stripe"></span><span class="bkw">' + esc(a.name) + '<small>' + esc(holder) + '</small></span><span class="bka"><span role="button" tabindex="0" data-qr="' + esc(a.id) + '">' + QRIC + ' Add QR</span><span role="button" tabindex="0" data-qopen="' + esc(a.id) + '">Use</span></span><span class="bkh">tap to flip back</span></span>';
     return '<span class="dbk-bk"><span class="bkt">DuitNow QR</span><span class="bkh">tap to flip back</span>' +
       '<span class="bkq"><img alt="DuitNow QR for ' + esc(a.name) + '" src="' + esc(a.qr) + '"></span>' +
       '<span class="bkw">' + esc(holder) + '<small>' + esc(a.name) + ' &middot; DuitNow</small></span>' +
@@ -3701,19 +3748,24 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   function acctById(id) { return listAccts(D).filter(function (x) { return x.id === id; })[0]; }
   function flipCard(btn, on) {
     if (!btn || btn._fl) return;
-    btn._fl = true;
-    var base = btn.style.transform || '';
-    var f1 = [{ transform: base + ' perspective(900px) rotateY(0deg)' }, { transform: base + ' perspective(900px) rotateY(90deg)' }];
-    var f2 = [{ transform: base + ' perspective(900px) rotateY(-90deg)' }, { transform: base + ' perspective(900px) rotateY(0deg)' }];
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function done() { btn.classList.toggle('flip', on); btn._fl = false; }
-    if (!btn.animate || reduce) { done(); return; }
-    var a1 = btn.animate(f1, { duration: 170, easing: 'ease-in' });
-    a1.onfinish = function () {
-      btn.classList.toggle('flip', on);
-      var a2 = btn.animate(f2, { duration: 190, easing: 'ease-out' });
-      a2.onfinish = function () { btn._fl = false; };
-    };
+    if (reduce) { btn.classList.toggle('flip', on); return; }
+    btn._fl = true;
+    var base = btn.style.transform || '', tr = btn.style.transition, t0 = null, swapped = false, dur = 600;
+    btn.style.transition = 'none';
+    var org = btn.style.transformOrigin; btn.style.transformOrigin = '50% 50%';
+    function step(now) {
+      if (t0 === null) t0 = now;
+      var p = Math.min((now - t0) / dur, 1);
+      var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      var deg = e * 180;
+      if (deg >= 90 && !swapped) { swapped = true; btn.classList.toggle('flip', on); }
+      var lift = 1 - .06 * Math.sin(e * Math.PI);
+      btn.style.transform = base + ' perspective(1100px) rotateY(' + (deg < 90 ? deg : deg - 180) + 'deg) scale(' + lift + ')';
+      if (p < 1) requestAnimationFrame(step);
+      else { btn.style.transform = base; btn.style.transition = tr; btn.style.transformOrigin = org; btn._fl = false; }
+    }
+    requestAnimationFrame(step);
   }
   function shrinkQr(file) {
     return new Promise(function (res, rej) {
@@ -3907,7 +3959,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     if (qa) {
       e.stopPropagation();
       var card = qa.closest('.dbk'), qid = card && card.getAttribute('data-acc'), acq = qid && acctById(qid);
-      if (!acq) return;
+      if (!acq) { toast(ui.lang === 'ms' ? 'Ini kad contoh. Tambah akaun sendiri dulu.' : 'This is an example card. Add your own account first.'); return; }
       if (qa.hasAttribute('data-qshare')) openQrShare(qid);
       else if (qa.hasAttribute('data-qchg')) pickQr(qid);
       else if (qa.hasAttribute('data-qopen')) openDq(qid);
@@ -3919,8 +3971,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     var ac = e.target.closest('[data-acc]');
     if (ac) {
       var aid = ac.getAttribute('data-acc'), aa = acctById(aid);
-      if (aa && aa.qr) { var on = !ac.classList.contains('flip'); ui.qrFlip = on ? aid : null; flipCard(ac, on); return; }
-      openDq(aid); return;
+      var on = !ac.classList.contains('flip'); ui.qrFlip = on ? aid : null; flipCard(ac, on); return;
     }
     var b = e.target.closest('[data-d]');
     if (!b) return;
